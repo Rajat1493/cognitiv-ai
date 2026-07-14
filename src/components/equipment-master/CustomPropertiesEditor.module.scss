@@ -1,0 +1,157 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.headerRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tableWrapper {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr 0.6fr 0.6fr 100px;
+  gap: 0;
+  background: var(--bhrigu-primary-light);
+  padding: var(--spacing-8) var(--spacing-12);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bhrigu-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr 0.6fr 0.6fr 100px;
+  gap: 0;
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-bg-primary);
+  align-items: center;
+  padding: var(--spacing-6) var(--spacing-12);
+  font-size: 13px;
+
+  &:hover {
+    background: var(--color-bg-secondary);
+  }
+}
+
+.cellCode {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.cellText {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cellTag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--bhrigu-primary);
+}
+
+.cellBool {
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.cellActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  justify-content: flex-end;
+}
+
+.editBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bhrigu-primary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+
+  &:hover {
+    color: var(--bhrigu-error);
+  }
+}
+
+.systemBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.emptyBox {
+  border: 1px dashed var(--bhrigu-grey-00);
+  padding: 40px;
+  text-align: center;
+  color: var(--bhrigu-placeholder);
+  border-radius: var(--radius-sm);
+}
+
+.addBtn {
+  color: var(--bhrigu-primary);
+  background: none;
+  border: 1px solid var(--bhrigu-primary);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-2) var(--spacing-4);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+
+  &:hover {
+    background: var(--bhrigu-primary-light);
+  }
+}
+
+/* ── Panel body (form content inside EquipmentPanel) ────────────────────── */
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.domainRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.errorInline {
+  color: var(--bhrigu-error);
+  font-weight: 500;
+  font-size: 11px;
+}

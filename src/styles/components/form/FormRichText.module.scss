@@ -1,0 +1,199 @@
+// Rich text editor — light theme
+$border: var(--bhrigu-grey-00);
+$toolbar-bg: #f4f4f4;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--bhrigu-grey-dark);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.req {
+  color: var(--bhrigu-error);
+}
+
+// ── Main container ─────────────────────────────────────────────────────────────
+.editorWrap {
+  border: 1px solid $border;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bhrigu-white);
+  transition: border-color 0.15s;
+
+  &:focus-within {
+    border-color: var(--bhrigu-primary);
+  }
+}
+
+.editorDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+// ── Toolbar ────────────────────────────────────────────────────────────────────
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1px;
+  padding: 4px 6px;
+  background: $toolbar-bg;
+  border-bottom: 1px solid $border;
+  flex-shrink: 0;
+}
+
+.toolbarBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--bhrigu-black-ink);
+  padding: 4px 6px;
+  cursor: pointer;
+  transition: background 0.1s;
+
+  &:hover:not(:disabled) {
+    background: var(--bhrigu-grey-00);
+  }
+
+  &.active {
+    background: var(--bhrigu-primary-light);
+    color: var(--bhrigu-primary);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.separator {
+  width: 1px;
+  height: 18px;
+  background: $border;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+// ── Editor content area ────────────────────────────────────────────────────────
+.content {
+  padding: 10px 14px;
+  min-height: 80px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--bhrigu-black-ink);
+  font-size: 14px;
+  line-height: 1.65;
+  outline: none;
+
+  // Placeholder via data attribute
+  &:empty::before {
+    content: attr(data-placeholder);
+    color: var(--bhrigu-placeholder);
+    pointer-events: none;
+  }
+
+  // Content formatting within the editable area
+  b,
+  strong {
+    font-weight: 700;
+  }
+
+  i,
+  em {
+    font-style: italic;
+  }
+
+  u {
+    text-decoration: underline;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 1.6em;
+    margin: 0.25em 0;
+  }
+
+  ol {
+    list-style: decimal;
+    padding-left: 1.6em;
+    margin: 0.25em 0;
+  }
+
+  a {
+    color: var(--bhrigu-primary);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0 0 0.4em;
+  }
+}
+
+// ── Link popover ───────────────────────────────────────────────────────────────
+.linkPopover {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bhrigu-grey-light);
+  border-top: 1px solid $border;
+}
+
+.linkInput {
+  flex: 1;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--bhrigu-black-ink);
+  background: var(--bhrigu-white);
+  outline: none;
+
+  &:focus {
+    border-color: var(--bhrigu-primary);
+  }
+}
+
+.linkConfirm {
+  background: var(--bhrigu-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.linkCancel {
+  background: transparent;
+  color: var(--bhrigu-grey-dark);
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--bhrigu-grey-00);
+  }
+}

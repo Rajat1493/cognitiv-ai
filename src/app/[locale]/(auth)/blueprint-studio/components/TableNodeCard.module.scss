@@ -1,0 +1,314 @@
+.tableOuter {
+  width: 100%;
+  padding: var(--spacing-16, 16px);
+  background: #f9f9f9;
+  border-radius: var(--radius-md, 16px);
+  outline: 1px solid #4589ff;
+  outline-offset: -1px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tableContent {
+  align-self: stretch;
+  flex: 1 1 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tableCard {
+  align-self: stretch;
+  padding: 4px 16px 4px 16px;
+  border-radius: var(--radius-md, 16px);
+  outline: 1px solid #4589ff;
+  outline-offset: -1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-8, 8px);
+  min-height: 241px;
+}
+
+// Header row inside the table card — mirrors .nodeRow structure from CanvasNode
+.tableNodeHeader {
+  align-self: stretch;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 32px;
+  gap: var(--spacing-8, 8px);
+}
+
+// Left side of the table header (drag handle + badge + name)
+.tableNodeLeft {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: var(--spacing-8, 8px);
+}
+
+// Right side of the table header (validation + chevron + menu)
+.tableNodeRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+  flex-shrink: 0;
+}
+
+// Wrapper for the static table skeleton (column headers + rows + footer)
+.tablePreview {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+// Column header row — #D0E2FF background with top rounded corners
+.tableHead {
+  align-self: stretch;
+  min-height: 44px;
+  background: #d0e2ff;
+  border-top-left-radius: var(--radius-md, 16px);
+  border-top-right-radius: var(--radius-md, 16px);
+  display: flex;
+  align-items: center;
+}
+
+// Individual column header cell
+.tableColHeader {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+  padding: 8px 16px 8px 16px;
+  min-width: 88px;
+  font-size: 14px;
+  font-weight: 400;
+  color: black;
+  font-family: var(--font-family-primary);
+}
+
+// Dynamic column header cell (driven by CanvasNode data)
+.tableColHeaderCell {
+  display: flex;
+  flex: 1 1 0;
+  align-self: stretch;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  min-height: 64px;
+  font-size: 14px;
+  font-weight: 400;
+  color: black;
+  font-family: var(--font-family-primary);
+  word-wrap: break-word;
+  cursor: default;
+}
+
+// State applied while the column header TextInput is active
+.tableColHeaderCellEditing {
+  // Carbon field background override — makes the input blend into the header
+  --cds-field-01: transparent;
+}
+
+// TextInput override for column header edit mode
+.tableColHeaderInput {
+  width: 100%;
+
+  :global(.cds--text-input) {
+    background: transparent;
+    border-bottom-color: var(--bhrigu-primary);
+  }
+}
+
+// Active/sorted column — dark background, white text
+.tableColHeaderActive {
+  background: #034666;
+  color: white;
+  position: relative;
+
+  svg {
+    fill: white;
+    flex-shrink: 0;
+  }
+}
+
+// Flexible filler column header that absorbs remaining space
+.tableColHeaderFlex {
+  flex: 1 1 0;
+  justify-content: flex-end;
+}
+
+// "+" Add Column button inside the header row
+.tableAddColBtn {
+  height: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: black;
+  flex-shrink: 0;
+  position: relative;
+
+  &:hover .addTooltip {
+    opacity: 1;
+  }
+
+  .addTooltip {
+    top: calc(100% + 4px);
+    right: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: -2px;
+  }
+}
+
+// Rows container
+.tableBody {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+// Individual data row
+.tableRow {
+  align-self: stretch;
+  min-height: 52px;
+  position: relative;
+  background: white;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #c6c6c6;
+}
+
+// Individual data cell
+.tableCell {
+  padding: 4px 8px;
+  font-size: 14px;
+  font-family: var(--font-family-primary);
+  font-weight: 400;
+  color: black;
+  min-width: 120px;
+  flex: 1 1 0;
+}
+
+// Carbon TextInput inside a table cell — strip outer chrome to feel native
+.tableCellInput {
+  :global(.cds--text-input-wrapper) {
+    background: transparent;
+  }
+
+  :global(.cds--text-input) {
+    background: transparent;
+    border-bottom-color: transparent;
+    padding-inline: 4px;
+
+    &:focus {
+      border-bottom-color: var(--bhrigu-primary);
+      outline: none;
+    }
+
+    &:hover {
+      background: #f4f4f4;
+    }
+  }
+}
+
+// "Add Row" button row — sits between the last data row and the footer
+.tableAddRowRow {
+  align-self: stretch;
+  height: 52px;
+  background: white;
+  border-top: 1px solid #c6c6c6;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+}
+
+.tableAddRowBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+  padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: var(--font-family-primary);
+  color: #2d2d2d;
+  border-radius: var(--radius-sm, 8px);
+  position: relative;
+
+  &:hover .addTooltip {
+    opacity: 1;
+  }
+
+  .addTooltip {
+    bottom: calc(100% + 4px);
+    left: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Bold "+" character shown at rest inside both add buttons
+.addBoldPlus {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: inherit;
+  user-select: none;
+}
+
+// Dark tooltip overlay revealed on hover (shared by Add Column & Add Row)
+.addTooltip {
+  position: absolute;
+  width: 111px;
+  height: 36px;
+  background: var(--Background-background-inverse, #393939);
+  border-radius: 8px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-family: var(--font-family-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+// Drop-state modifiers for the outer table wrapper (mirrors .nodeDropValid/Invalid)
+.tableDropValid {
+  outline-color: #42be65 !important;
+  box-shadow: 0 0 0 2px rgba(66, 190, 101, 0.25);
+  background: rgba(66, 190, 101, 0.06) !important;
+}
+
+.tableDropInvalid {
+  outline-style: dashed !important;
+  outline-color: #d64545 !important;
+  box-shadow: 0 0 0 2px rgba(214, 69, 69, 0.2);
+  background: rgba(214, 69, 69, 0.04) !important;
+}

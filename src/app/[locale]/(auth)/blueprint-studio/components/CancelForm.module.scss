@@ -1,0 +1,52 @@
+.headline {
+  color: var(--Black-Ink, #2d2d2d);
+
+  /* Text (base) */
+  font-family: 'Satoshi Variable';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.commentsTextArea {
+  margin-top: 28px;
+  margin-bottom: var(--spacing-16, 16px);
+
+  :global(.cds--label) {
+    color: var(--Black-Ink, #2d2d2d);
+
+    /* Caption */
+    font-family: 'Satoshi Variable';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    &::after {
+      content: '*';
+      margin-left: 4px;
+      color: var(--Error-State, #d64545);
+
+      /* Caption */
+      font-family: 'Satoshi Variable';
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+  }
+
+  :global(.cds--text-area) {
+    display: flex;
+    height: 159px;
+    padding: 16px;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+    border-radius: var(--spacing-16, 16px);
+    border: 1px solid var(--Grey-00, #d9d9d9);
+    background: var(--White, #fff);
+    resize: none;
+  }
+}

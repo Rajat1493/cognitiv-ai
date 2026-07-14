@@ -1,0 +1,177 @@
+.modal {
+  :global(.cds--modal-container) {
+    border-radius: var(--spacing-24, 24px);
+    border: 1px solid var(--Grey-00, #d9d9d9);
+    background: var(--Grey-Light, #f9f9f9);
+    width: var(--Modal-max-width, 671px);
+    min-width: var(--Modal-min-width, 320px);
+    max-width: var(--Modal-max-width, 671px);
+  }
+
+  :global(.cds--modal-header) {
+    margin-bottom: 8px;
+    padding: 16px;
+    padding-bottom: 0;
+  }
+
+  :global(.cds--modal-close) {
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  :global(.cds--modal-content):not(:global(.cds--modal-scroll-content)) {
+    padding: 16px;
+  }
+
+  :global(.cds--modal-content):focus {
+    border-radius: var(--spacing-16, 16px);
+  }
+
+  :global(.cds--modal-footer) {
+    gap: 16px;
+    justify-content: flex-start;
+    height: auto;
+
+    .primaryBtn {
+      border-radius: var(--spacing-16, 16px);
+      background: var(--Bhrigu-Primary, #008aad);
+      height: 48px;
+      flex: 1;
+      box-shadow: none;
+
+      &:not(:disabled):hover {
+        background-color: var(--bhrigu-tertiary);
+      }
+
+      &:disabled {
+        border-radius: var(--spacing-16, 16px);
+        border: 1px solid var(--button-button-disabled, #c6c6c6);
+        background: var(--button-button-disabled, #c6c6c6);
+
+        svg > path {
+          fill: var(--White, #fff);
+        }
+      }
+    }
+
+    .secondaryBtn {
+      border-radius: var(--spacing-16, 16px);
+      border: 1px solid var(--Bhrigu-Tertiary, #034666);
+      background: var(--White, #fff);
+      color: var(--Bhrigu-Tertiary, #034666);
+      height: 48px;
+      max-width: 193px;
+
+      &:hover {
+        background-color: rgba(3, 70, 102, 0.08);
+      }
+    }
+  }
+}
+
+.submitError {
+  margin-bottom: var(--spacing-16, 16px);
+}
+
+.transitionDetails {
+  border-radius: var(--spacing-8, 8px);
+  border: 1px solid var(--Grey-00, #d9d9d9);
+  background: var(--White, #fff);
+  display: flex;
+  padding: var(--spacing-16, 16px);
+  gap: var(--spacing-8, 8px);
+  flex-direction: column;
+  margin-bottom: var(--spacing-24, 24px);
+
+  .blueprintNameContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8, 8px);
+  }
+
+  .webhookIcon {
+    fill: var(--Bhrigu-Primary, #008aad);
+  }
+
+  .blueprintName {
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .blueprintDescription {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .metaContainer {
+    display: flex;
+    gap: var(--spacing-16, 16px);
+  }
+
+  .verticalDivider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--Grey-00, #d9d9d9);
+  }
+
+  .metaIdLabel {
+    color: var(--Black-Ink, #2d2d2d);
+    /* Caption */
+    font-family: 'Satoshi Variable';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .metaIdValue {
+    color: var(--Black-Ink, #2d2d2d);
+    /* Caption Medium */
+    font-family: 'Satoshi Variable';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-left: var(--spacing-8, 8px);
+  }
+
+  .metaTransitionContainer {
+    display: flex;
+    gap: var(--spacing-8, 8px);
+    align-items: center;
+    margin-top: var(--spacing-8, 8px);
+
+    .meta {
+      display: flex;
+      height: 24px;
+      padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+      align-items: center;
+      border-radius: 1000px;
+      border: 1px solid var(--Black-Ink, #2d2d2d);
+      background: var(--White, #fff);
+      white-space: nowrap;
+
+      &.targetState {
+        display: flex;
+        padding: 2px var(--spacing-8, 8px);
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        border-radius: 8px;
+        border: none;
+
+        &.CANCELLED {
+          background: var(--Bhrigu-Error-Light, #ffcaca);
+          color: var(--Error-State, #d64545);
+        }
+
+        &.PENDING_REVIEW {
+          background: var(--Bhrigu-Highlight, #d0e2ff);
+          color: var(--Bhrigu-Tertiary, #034666);
+        }
+      }
+    }
+  }
+}

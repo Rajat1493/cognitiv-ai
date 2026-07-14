@@ -1,0 +1,17 @@
+.validationChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid;
+  border-radius: 1000px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.validationChipLabel {
+  line-height: 1;
+}

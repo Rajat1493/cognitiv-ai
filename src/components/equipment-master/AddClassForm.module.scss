@@ -1,0 +1,131 @@
+.modal {
+  max-width: 720px;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-24);
+  gap: var(--spacing-16);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-direction: column;
+}
+
+.circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bhrigu-grey-00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.active {
+  background: var(--bhrigu-primary);
+  color: var(--color-text-inverse);
+}
+
+.done {
+  background: var(--bhrigu-primary);
+  color: var(--color-text-inverse);
+}
+
+.label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Toggle */
+.toggleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Section */
+.sectionTitle {
+  margin-top: var(--spacing-12);
+  font-weight: 600;
+  color: var(--bhrigu-primary);
+}
+
+/* Step 2 table */
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) 40px;
+  gap: var(--spacing-8);
+
+  input {
+    padding: var(--spacing-8);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+/* Empty box */
+.emptyBox {
+  border: 1px dashed var(--bhrigu-grey-00);
+  padding: 40px;
+  text-align: center;
+  color: var(--bhrigu-placeholder);
+  border-radius: var(--radius-sm);
+}
+
+/* Add btn */
+.addBtn {
+  color: var(--bhrigu-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Footer */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--color-border-default);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.footerGroup {
+  display: flex;
+  gap: var(--spacing-8);
+}

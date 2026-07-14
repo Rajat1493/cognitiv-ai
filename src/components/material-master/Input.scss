@@ -1,0 +1,136 @@
+.bo-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.bo-field-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--bo-muted);
+  letter-spacing: 0.16px;
+  display: block;
+  margin-bottom: 6px;
+
+  &__optional {
+    color: var(--bo-muted-2);
+    font-weight: var(--font-weight-regular);
+  }
+}
+
+.bo-input {
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  padding: 10px 14px;
+  border-radius: var(--bo-r-input);
+  border: 1px solid var(--bo-line);
+  background: var(--bo-white);
+  outline: none;
+  width: 100%;
+  color: var(--bo-ink);
+  transition:
+    border-color var(--bo-dur-fast),
+    box-shadow var(--bo-dur-fast);
+
+  &:focus {
+    border-color: var(--bo-teal-600);
+    box-shadow: var(--bo-shadow-focus);
+  }
+
+  &--error {
+    border-color: var(--bo-danger);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--bo-danger);
+    }
+  }
+}
+
+.bo-textarea {
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.bo-field__error {
+  font-size: 11px;
+  color: var(--bo-danger);
+  margin-top: var(--spacing-4);
+}
+
+.bo-field__hint {
+  font-size: 11px;
+  color: var(--bo-muted);
+  margin-top: var(--spacing-4);
+}
+
+.bo-select-wrap {
+  position: relative;
+}
+
+.bo-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.bo-select-caret {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--bo-muted);
+}
+
+.bo-search-wrap {
+  position: relative;
+}
+
+.bo-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bo-muted);
+}
+
+.bo-search-input {
+  padding-left: 40px;
+}
+
+.bo-checkbox-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px var(--spacing-12);
+  border-radius: var(--bo-r-tree);
+  cursor: pointer;
+  transition: background var(--bo-dur-fast);
+  align-items: start;
+
+  &:hover {
+    background: var(--bo-bg);
+  }
+
+  &__label {
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    color: var(--bo-ink);
+  }
+
+  &__desc {
+    font-size: 11px;
+    color: var(--bo-muted);
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+}
+
+.bo-checkbox {
+  accent-color: var(--bo-teal-600);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin-top: 2px;
+}

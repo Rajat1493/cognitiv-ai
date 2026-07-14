@@ -1,0 +1,394 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid #d9d9d9;
+}
+
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.5rem 1rem;
+  border-bottom: 0.5px solid #dcdcdc;
+}
+
+.filterLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.filterIconWrapper {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #6f6f6f;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.filtersLabel {
+  font-size: 0.875rem;
+  color: #6f6f6f;
+  font-weight: 400;
+}
+
+.filterPill {
+  height: 2rem;
+  padding: 0.25rem 0.75rem;
+  background: #ffffff;
+  border-radius: 62.5rem;
+  border: 1px solid var(--Bhrigu-Tertiary, #034666);
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--Bhrigu-Tertiary, #034666);
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background: var(--cds-layer-hover-01, #e8e8e8);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus, #0f62fe);
+    outline-offset: 2px;
+  }
+}
+
+.filterPillActive {
+  background: #393939;
+  color: #ffffff;
+  border-color: #393939;
+
+  &:hover {
+    background: #4a4a4a;
+    border-color: #008aad;
+    color: #72d4e8;
+  }
+}
+
+.filterPillFailedSelected {
+  background: #ffd7d9;
+  color: #a2191f;
+  border-color: #ffd7d9;
+  border-radius: 1000px;
+
+  &:hover {
+    background: #ffc2c5;
+    border-color: #ffc2c5;
+  }
+}
+
+.filterPillCompletedSelected {
+  background: #a7f0ba;
+  color: #044317;
+  border-color: #a7f0ba;
+  border-radius: 1000px;
+
+  &:hover {
+    background: #8de8a5;
+    border-color: #8de8a5;
+  }
+}
+
+.clearSession {
+  flex-shrink: 0;
+  gap: 4px;
+
+  &#{&} {
+    color: var(--Bhrigu-Tertiary, #034666);
+    font-family: 'Satoshi Variable', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+  }
+
+  &#{&}:disabled {
+    opacity: 0.33;
+    background: var(--Transparent, rgba(255, 255, 255, 0));
+    background-blend-mode: multiply;
+  }
+}
+
+.fileList {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// Applied once the list exceeds 10 items — caps height and enables scroll
+.fileListCapped {
+  overflow-y: auto;
+  // Each item: 42px badge + 2 × 0.75rem vertical padding ≈ 66px; 10 × 66px = 660px.
+  // Max-height is kept below 660px so the sentinel is clipped at initial render,
+  // ensuring the IntersectionObserver only fires after the user scrolls down.
+  max-height: 39rem;
+  scrollbar-width: thin;
+  scrollbar-color: #c6c6c6 transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #c6c6c6;
+    border-radius: 2px;
+  }
+}
+
+.sentinel {
+  height: 1px;
+  flex-shrink: 0;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 1.5rem;
+  color: #000000;
+  font-size: 1rem;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--cds-border-subtle-00, #e0e0e0);
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+
+  &:hover {
+    background: var(--cds-layer-hover-02, #e8e8e8);
+  }
+}
+
+.fileItemSelected {
+  background: #ecf3ff;
+  border-color: #034666;
+
+  &:hover {
+    background: #ddeaf9;
+  }
+}
+
+.fileTypeBadge {
+  flex-shrink: 0;
+  width: 43px;
+  height: 42px;
+}
+
+.fileLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 50%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.fileRight {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  min-width: 0;
+}
+
+.fileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.fileName {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--cds-text-primary, #161616);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary, #525252);
+  margin-top: 0.125rem;
+}
+
+.failedOcr {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  flex: 1 0 0;
+  color: var(--text-text-error, #da1e28);
+  font-family: 'Satoshi Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.completedIcon {
+  flex-shrink: 0;
+  color: #24a148;
+}
+
+.completedIndicator {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+.progressBar {
+  flex: 1;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+@keyframes uploadProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.progressBarFill {
+  height: 100%;
+  background: #008aad;
+  // Duration is controlled by the UPLOAD_DURATION_MS constant in useFileUpload.ts,
+  // applied as an inline animationDuration style in FileListPanel.tsx.
+  animation: uploadProgress linear forwards;
+}
+
+.progressBarFillCompleted {
+  animation: none;
+  width: 100%;
+  background: #24a148;
+}
+
+.editBlueprintButton {
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 13px;
+
+  &#{&} {
+    display: flex;
+    width: 100%;
+    max-inline-size: 100%;
+  }
+  background: #c6c6c6;
+  border: 1px solid var(--Bhrigu-Tertiary, #034666);
+  border-radius: 1rem;
+  cursor: pointer;
+  color: var(--Bhrigu-Tertiary, #034666);
+  font-family: 'Satoshi Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background: var(--Bhrigu-Primary, #008aad);
+    color: #ffffff;
+  }
+
+  &#{&}:disabled {
+    border-radius: var(--spacing-16, 16px);
+    background: var(--button-button-disabled, #c6c6c6);
+    background-blend-mode: multiply;
+    border-color: transparent;
+    color: var(--text-text-on-color-disabled, #8d8d8d);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus, #0f62fe);
+    outline-offset: 2px;
+  }
+}
+
+.editBlueprintButtonActive {
+  background: #008aad;
+  color: #ffffff;
+  cursor: pointer;
+
+  &:hover {
+    background: #006f8a;
+  }
+}
+
+.fileSelectButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus, #0f62fe);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+.removeButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--cds-icon-secondary, #525252);
+  border-radius: 0.25rem;
+  padding: 0;
+  transition: background 150ms ease;
+
+  &:hover {
+    background: var(--cds-layer-hover-02, #e8e8e8);
+    color: var(--cds-icon-primary, #161616);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus, #0f62fe);
+    outline-offset: -2px;
+  }
+}

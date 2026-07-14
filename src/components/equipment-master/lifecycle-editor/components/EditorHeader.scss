@@ -1,0 +1,185 @@
+/* EditorHeader.scss — see Tokens.scss for variables. */
+
+.lf-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+  padding: var(--spacing-16) var(--spacing-24);
+  margin: var(--spacing-16) var(--spacing-24) 0;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.lf-header__left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  min-width: 0;
+}
+
+.lf-header__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-bg-sunken);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+}
+.lf-header__close:hover { background: var(--color-divider); }
+
+.lf-header__titles { display: flex; flex-direction: column; gap: 2px; }
+
+.lf-header__breadcrumb {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lf-header__breadcrumb-sep {
+  color: var(--color-text-subtle);
+  font-size: 12px;
+}
+
+.lf-header__title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-text-primary);
+}
+.lf-header__title-for {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+.lf-header__active-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--bhrigu-success-bg);
+  color: var(--bhrigu-success-icon);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+.lf-header__archived-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--bhrigu-error-light);
+  color: var(--bhrigu-error);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.lf-header__version-meta {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.lf-header__unsaved {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bhrigu-secondary, #b57a00);
+  animation: lf-fade-in 200ms ease;
+}
+
+.lf-header__saving {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bhrigu-primary, #008aad);
+  animation: lf-fade-in 200ms ease;
+}
+
+@keyframes lf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lf-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: 14px;
+}
+
+/* Buttons (used header-wide and reused by dialogs). */
+.lf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.lf-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.lf-btn--primary {
+  background: var(--bhrigu-primary);
+  color: var(--color-text-inverse);
+}
+.lf-btn--primary:not(:disabled):hover { background: var(--bhrigu-tertiary); }
+
+.lf-btn--secondary {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-default);
+}
+.lf-btn--secondary:not(:disabled):hover { background: var(--color-bg-sunken); }
+
+.lf-btn--ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+.lf-btn--ghost:not(:disabled):hover { background: var(--color-bg-sunken); }
+
+.lf-btn--danger-ghost {
+  background: transparent;
+  color: var(--bhrigu-error);
+  border-color: var(--bhrigu-error-light);
+}
+.lf-btn--danger-ghost:not(:disabled):hover {
+  background: var(--bhrigu-error-light);
+}
+
+.lf-btn--success {
+  background: var(--bhrigu-success-icon);
+  color: var(--color-text-inverse);
+}
+.lf-btn--success:not(:disabled):hover { background: #128a3e; }
+
+.lf-btn__icon { font-size: 14px; }
+.lf-btn__badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+}

@@ -1,0 +1,19 @@
+.page {
+  padding: 1rem;
+}
+
+.pageTitle {
+  margin-bottom: 1rem;
+}
+
+.statsRow {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 1rem;
+
+  > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,61 @@
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  height: var(--footer-height);
+  padding: 0 var(--spacing-16);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border-default);
+  background-color: var(--color-bg-primary);
+}
+
+.footerVersion,
+.footerCompany {
+  white-space: nowrap;
+}
+
+.footerDot {
+  color: var(--bhrigu-grey-00);
+}
+
+.footerEnv {
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+
+  &[data-env='production'] {
+    color: var(--env-production);
+  }
+
+  &[data-env='sandbox'] {
+    color: var(--env-sandbox);
+  }
+
+  &[data-env='qa'] {
+    color: var(--env-qa);
+  }
+
+  &[data-env='development'] {
+    color: var(--env-development);
+  }
+}
+
+.footerSpacer {
+  flex: 1;
+}
+
+.footerLink {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label);
+  color: var(--bhrigu-primary);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

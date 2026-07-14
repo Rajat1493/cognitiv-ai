@@ -1,0 +1,68 @@
+.card {
+  background-color: var(--bhrigu-primary-light);
+  border-radius: 24px;
+  padding: 8px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 98px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.cardPurple {
+  background-color: var(--bhrigu-purple-light);
+
+  .icon {
+    color: var(--bhrigu-purple);
+  }
+}
+
+.cardError {
+  background-color: var(--bhrigu-error-light);
+
+  .icon {
+    color: var(--bhrigu-error);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.countWrapper {
+  flex: 1 0 0;
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.count {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--bhrigu-black);
+  white-space: nowrap;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bhrigu-primary);
+}
+
+.title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--bhrigu-black);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,217 @@
+.container {
+  display: flex;
+  padding: 0 8px 8px 8px;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 240px;
+  min-width: 220px;
+
+  border-radius: 24px;
+  border: 0.5px solid #d9d9d9;
+  background: #fff;
+  overflow: hidden;
+}
+
+.inner {
+  flex: 1;
+  align-self: stretch;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+// ── Top nav ───────────────────────────────────────────────────────────────────
+
+.navTop {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Top-level nav item (shared base)
+.navItem {
+  align-self: stretch;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+// Active top-level item (e.g. Blueprint)
+.navItemActive {
+  background: #f9f9f9;
+  box-shadow: 3px 0 0 #b57a00 inset;
+}
+
+// ── Icon / Chevron placeholders ───────────────────────────────────────────────
+
+.iconPlaceholder {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #2d2d2d;
+}
+
+.chevronHidden {
+  opacity: 0;
+}
+
+// ── Item label ────────────────────────────────────────────────────────────────
+
+.itemLabel {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+
+  height: 18px;
+  color: #2d2d2d;
+  font-family: 'Satoshi Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  word-wrap: break-word;
+}
+
+.itemLabelActive {
+  color: #b57a00;
+}
+
+// ── Blueprint sub-items ───────────────────────────────────────────────────────
+
+.subItems {
+  align-self: stretch;
+  min-width: 160px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.subItem {
+  width: 100%;
+  max-width: 288px;
+  min-width: 160px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus, #0f62fe);
+    outline-offset: -2px;
+  }
+
+  &:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+
+  &:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+}
+
+.subItemTopSpacer {
+  align-self: stretch;
+  height: 4px;
+  background: transparent;
+  display: block;
+}
+
+.subItemInner {
+  align-self: stretch;
+  padding: 15px 16px;
+  overflow: hidden;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.subItemSelected .subItemInner {
+  border-radius: 8px;
+  outline: 1px solid #034666;
+  outline-offset: -1px;
+}
+
+.subItemLabel {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+
+  color: #6f6f6f;
+  font-family: 'Satoshi Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  word-wrap: break-word;
+  line-height: 18px;
+  letter-spacing: 0.16px;
+}
+
+// ── Bottom section ────────────────────────────────────────────────────────────
+
+.navBottom {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.helpItem {
+  align-self: stretch;
+  padding: 7px 8px;
+  background: #fff;
+  border-radius: 8px;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+.versionInfo {
+  align-self: stretch;
+  padding: 0 8px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  p {
+    flex: 1;
+    height: 32px;
+    color: #6f6f6f;
+    font-family: 'Satoshi Variable', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    word-wrap: break-word;
+    margin: 0;
+  }
+}

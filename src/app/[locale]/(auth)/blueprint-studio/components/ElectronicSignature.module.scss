@@ -1,0 +1,64 @@
+.electronicSignatureWrapper {
+  border-radius: var(--spacing-16, 16px);
+  border: 1px solid var(--Grey-00, #d9d9d9);
+  background: var(--White, #fff);
+  display: flex;
+  padding: var(--spacing-16, 16px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: var(--spacing-16, 16px);
+
+  .electronicSignatureTitle {
+    overflow: hidden;
+    color: var(--Black-Ink, #2d2d2d);
+    text-overflow: ellipsis;
+
+    /* Caption Medium */
+    font-family: 'Satoshi Variable';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .electronicSignatureInput {
+    width: 100%;
+
+    :global(.cds--label) {
+      color: var(--Grey-Dark, #6f6f6f);
+
+      /* Label */
+      font-family: 'Satoshi Variable';
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+
+      &::after {
+        content: '*';
+        margin-left: 4px;
+        color: var(--Error-State, #d64545);
+
+        /* Label */
+        font-family: 'Satoshi Variable';
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+    }
+
+    :global(.cds--text-input) {
+      display: flex;
+      height: 48px;
+      padding: 15px 16px;
+      align-items: center;
+      gap: 8px;
+      align-self: stretch;
+      border-radius: var(--spacing-16, 16px);
+      border: 1px solid var(--Grey-00, #d9d9d9);
+      background: var(--White, #fff);
+    }
+  }
+}

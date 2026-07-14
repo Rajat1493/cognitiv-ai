@@ -1,0 +1,88 @@
+.bo-lifecycle {
+  background: var(--bo-bg);
+  border: 1px solid var(--bo-line-2);
+  border-radius: var(--bo-r-input);
+  padding: 14px var(--spacing-16);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+
+  &__label {
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    color: var(--bo-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-right: var(--spacing-8);
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--spacing-4) var(--spacing-12);
+    border-radius: var(--bo-r-pill);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.3px;
+    border: 1px solid;
+
+    &.is-active {
+      background: var(--bo-teal-100);
+      border-color: var(--bo-teal-600);
+      color: var(--bo-teal-800);
+
+      .bo-lifecycle__num {
+        background: var(--bo-teal-600);
+      }
+    }
+
+    &.is-past {
+      background: var(--bo-success-bg);
+      border-color: var(--bo-success);
+      color: var(--bo-success);
+
+      .bo-lifecycle__num {
+        background: var(--bo-success);
+      }
+    }
+
+    &.is-future {
+      background: var(--bo-white);
+      border-color: var(--bo-line);
+      color: var(--bo-muted-2);
+    }
+  }
+
+  &__num {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--bo-r-pill);
+    font-size: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bo-white);
+    font-weight: var(--font-weight-bold);
+    background: var(--bo-line-3);
+  }
+
+  &__arrow {
+    color: var(--bo-muted-2);
+    font-size: var(--font-size-body);
+    line-height: 1;
+  }
+
+  &__fallback {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--bo-warning);
+    background: var(--bo-warning-bg);
+    padding: 2px var(--spacing-8);
+    border-radius: var(--bo-r-pill);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.3px;
+  }
+}

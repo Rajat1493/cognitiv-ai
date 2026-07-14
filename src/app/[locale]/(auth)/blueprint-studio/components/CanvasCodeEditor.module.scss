@@ -1,0 +1,169 @@
+// CanvasCodeEditor.module.scss — styles for the JSON code editor panel
+
+.codeEditor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-16);
+  gap: var(--spacing-8);
+  background: #1a1d27; // near-black code background
+}
+
+// ---------------------------------------------------------------------------
+// Header row: help text + action buttons
+// ---------------------------------------------------------------------------
+.codeEditorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  flex-shrink: 0;
+}
+
+.codeEditorHelp {
+  font-size: var(--font-size-label);
+  color: #94a3b8; // muted text on dark background
+  line-height: var(--line-height-normal);
+}
+
+.codeEditorActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 var(--spacing-12);
+  border: 1px solid #475569;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: var(--font-size-label);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 100ms ease;
+
+  &:hover {
+    background-color: rgba(148, 163, 184, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.applyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 var(--spacing-16);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bhrigu-primary);
+  color: var(--bhrigu-white);
+  font-family: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 100ms ease;
+
+  &:hover:not(:disabled) {
+    background: var(--bhrigu-tertiary);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Textarea wrapper — fills remaining space
+// ---------------------------------------------------------------------------
+.textareaWrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.codeTextarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  resize: none;
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  background: #0f1117;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: var(--spacing-16);
+  caret-color: var(--bhrigu-primary);
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow: auto;
+  transition: border-color 150ms ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--bhrigu-primary);
+  }
+
+  &::selection {
+    background: rgba(0, 138, 173, 0.35);
+  }
+
+  // Remove browser spellcheck red underlines
+  &::-ms-clear {
+    display: none;
+  }
+}
+
+.codeTextareaError {
+  border-color: var(--bhrigu-error, #d64545) !important;
+
+  &:focus {
+    border-color: var(--bhrigu-error, #d64545) !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Error banner
+// ---------------------------------------------------------------------------
+.codeEditorError {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-12);
+  background: rgba(214, 69, 69, 0.12);
+  border: 1px solid rgba(214, 69, 69, 0.4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-label);
+  color: #fca5a5;
+  line-height: var(--line-height-normal);
+  word-break: break-word;
+}
+
+.codeEditorErrorLabel {
+  font-weight: var(--font-weight-medium);
+  color: #f87171;
+  flex-shrink: 0;
+}

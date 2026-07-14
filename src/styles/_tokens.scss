@@ -1,0 +1,218 @@
+// =============================================================================
+// BhriguOne Design Tokens
+// Extracted from Figma: Bhrigu Dashboard design system
+// =============================================================================
+
+:root {
+  // ---------------------------------------------------------------------------
+  // Brand Colors
+  // ---------------------------------------------------------------------------
+  --bhrigu-primary: #008aad;
+  --bhrigu-primary-light: #d4f1f8;
+  --bhrigu-secondary: #b57a00;
+  --bhrigu-tertiary: #034666;
+
+  // ---------------------------------------------------------------------------
+  // Neutral Colors
+  // ---------------------------------------------------------------------------
+  --bhrigu-black-ink: #2d2d2d;
+  --bhrigu-black: var(--bhrigu-black-ink); // alias for component compatibility
+  --bhrigu-grey-dark: #6f6f6f;
+  --bhrigu-grey-00: #d9d9d9;
+  --bhrigu-grey-light: #f9f9f9;
+  --bhrigu-white: #ffffff;
+
+  // ---------------------------------------------------------------------------
+  // Extended Palette
+  // ---------------------------------------------------------------------------
+  --bhrigu-purple: #8a3ffc;
+  --bhrigu-purple-light: #ece0ff;
+  --bhrigu-error: #d64545;
+  --bhrigu-error-light: #ffcaca;
+  --bhrigu-highlight: #d0e2ff;
+  --bhrigu-success: #42be65;
+  --bhrigu-placeholder: #94a3b8;
+  --bhrigu-warning-bg: #fef9c3;
+  --bhrigu-warning-icon: #ca8a04;
+  --bhrigu-success-bg: #dcfce7;
+  --bhrigu-success-icon: #16a34a;
+  --bhrigu-disabled: #9ca3af;
+
+  // ---------------------------------------------------------------------------
+  // Environment Tag Colors
+  // ---------------------------------------------------------------------------
+  --env-production: #034666;
+  --env-sandbox: #b57a00;
+  --env-qa: #008aad;
+  --env-development: #6f6f6f;
+
+  // ---------------------------------------------------------------------------
+  // Semantic Colors
+  // ---------------------------------------------------------------------------
+  --color-text-primary: var(--bhrigu-black-ink);
+  --color-text-secondary: var(--bhrigu-grey-dark);
+  --color-text-brand: var(--bhrigu-primary);
+  --color-text-brand-bold: var(--bhrigu-tertiary);
+  --color-text-active: var(--bhrigu-secondary);
+  --color-text-inverse: var(--bhrigu-white);
+
+  --color-bg-primary: var(--bhrigu-white);
+  --color-bg-secondary: var(--bhrigu-grey-light);
+  --color-bg-brand: var(--bhrigu-tertiary);
+
+  --color-border-default: var(--bhrigu-grey-00);
+  --color-border-active: var(--bhrigu-tertiary);
+
+  // ---------------------------------------------------------------------------
+  // Spacing
+  // ---------------------------------------------------------------------------
+  --spacing-0: 0px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+
+  // ---------------------------------------------------------------------------
+  // Border Radii
+  // ---------------------------------------------------------------------------
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  // ---------------------------------------------------------------------------
+  // Shadows
+  // ---------------------------------------------------------------------------
+  --shadow-nav-active: inset 3px 0 0 0 var(--bhrigu-secondary);
+  --shadow-nav-sub-active: inset 3px 0 0 0 var(--bhrigu-tertiary);
+
+  // ---------------------------------------------------------------------------
+  // Layout Dimensions
+  // ---------------------------------------------------------------------------
+  --header-height: 60px;
+  --sidebar-width-expanded: 243px;
+  --sidebar-width-collapsed: 48px;
+  --footer-height: 48px;
+
+  // ---------------------------------------------------------------------------
+  // Transitions
+  // ---------------------------------------------------------------------------
+  --transition-sidebar: width 200ms ease-in-out;
+  --transition-default: all 150ms ease-in-out;
+
+  // ---------------------------------------------------------------------------
+  // Carbon Token Overrides — mapped to Bhrigu brand
+  // ---------------------------------------------------------------------------
+  --cds-body-font-family: 'Satoshi Variable', sans-serif;
+  --cds-interactive: var(--bhrigu-primary);
+  --cds-focus: var(--bhrigu-primary);
+  --cds-link-primary: var(--bhrigu-primary);
+  --cds-link-primary-hover: var(--bhrigu-tertiary);
+  --cds-link-visited: var(--bhrigu-tertiary);
+  --cds-highlight: var(--bhrigu-primary-light);
+  --cds-text-primary: var(--bhrigu-black-ink);
+  --cds-text-secondary: var(--bhrigu-grey-dark);
+  --cds-background: var(--bhrigu-white);
+  --cds-layer-01: var(--bhrigu-grey-light);
+  --cds-layer-hover-01: var(--bhrigu-grey-light);
+  --cds-border-subtle-00: var(--bhrigu-grey-00);
+  --cds-border-subtle-01: var(--bhrigu-grey-00);
+  --cds-border-strong-01: var(--bhrigu-grey-00);
+  --cds-button-primary: var(--bhrigu-primary);
+  --cds-button-primary-hover: var(--bhrigu-tertiary);
+  --cds-button-primary-active: var(--bhrigu-tertiary);
+  --cds-button-secondary: var(--bhrigu-tertiary);
+  --cds-button-secondary-hover: #02394f;
+  --cds-support-success: var(--bhrigu-primary);
+  --cds-tag-background-teal: var(--bhrigu-primary-light);
+  --cds-tag-color-teal: var(--bhrigu-primary);
+  --cds-tag-background-blue: var(--bhrigu-highlight);
+  --cds-tag-color-blue: var(--bhrigu-tertiary);
+
+  // ---------------------------------------------------------------------------
+  // Typography
+  // ---------------------------------------------------------------------------
+  --font-family-primary: 'Satoshi Variable', 'Satoshi', sans-serif;
+
+  --font-size-label: 12px;
+  --font-size-caption: 14px;
+  --font-size-body: 14px;
+  --font-size-h3: 20px;
+  --font-size-h2: 24px;
+  --font-size-h1: 32px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1;
+  --line-height-normal: 1.4;
+  --line-height-relaxed: 1.6;
+
+  // ---------------------------------------------------------------------------
+  // Material Master 
+  // ---------------------------------------------------------------------------
+  --bhrigu-teal-50: #e8f6fa;
+  --bhrigu-primary-hover: #007a99;
+  --bhrigu-chip-bg: #f1f5f9;
+  --bhrigu-ink-secondary: #3d3d3d;
+  --bhrigu-ink-tertiary: #525252;
+  --bhrigu-slate-700: #475569;
+  --bhrigu-line-subtle: #e5e7eb;
+  --bhrigu-line-muted: #cbd5e1;
+  --bhrigu-warning-strong: #a16207;
+  --bhrigu-warning-border: #fde047;
+  --bhrigu-danger-strong: #b91c1c;
+  --bhrigu-duration-fast: 120ms;
+  --bhrigu-duration-slow: 240ms;
+  --shadow-focus-ring: 0 0 0 2px rgba(0, 138, 173, 0.25);
+  --shadow-panel: -8px 0 24px rgba(0, 0, 0, 0.12);
+  --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --radius-chip: 6px;
+  --radius-pill: 999px;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  // Material Master aliases (bo-* —)
+  --bo-teal-50: var(--bhrigu-teal-50);
+  --bo-teal-100: var(--bhrigu-primary-light);
+  --bo-teal-600: var(--bhrigu-primary);
+  --bo-teal-700: var(--bhrigu-primary-hover);
+  --bo-teal-800: var(--bhrigu-tertiary);
+  --bo-ochre: var(--bhrigu-secondary);
+  --bo-ochre-bg: var(--bhrigu-warning-bg);
+  --bo-white: var(--bhrigu-white);
+  --bo-bg: var(--bhrigu-grey-light);
+  --bo-chip-bg: var(--bhrigu-chip-bg);
+  --bo-ink: var(--bhrigu-black-ink);
+  --bo-ink-2: var(--bhrigu-ink-secondary);
+  --bo-ink-3: var(--bhrigu-ink-tertiary);
+  --bo-muted: var(--bhrigu-grey-dark);
+  --bo-muted-2: var(--bhrigu-placeholder);
+  --bo-slate-700: var(--bhrigu-slate-700);
+  --bo-line: var(--bhrigu-grey-00);
+  --bo-line-2: var(--bhrigu-line-subtle);
+  --bo-line-3: var(--bhrigu-line-muted);
+  --bo-success: var(--bhrigu-success-icon);
+  --bo-success-bg: var(--bhrigu-success-bg);
+  --bo-warning: var(--bhrigu-warning-icon);
+  --bo-warning-strong: var(--bhrigu-warning-strong);
+  --bo-warning-bg: var(--bhrigu-warning-bg);
+  --bo-warning-border: var(--bhrigu-warning-border);
+  --bo-danger: var(--bhrigu-error);
+  --bo-danger-strong: var(--bhrigu-danger-strong);
+  --bo-danger-bg: var(--bhrigu-error-light);
+  --bo-font-mono: var(--font-family-mono);
+  --bo-r-input: var(--radius-sm);
+  --bo-r-chip: var(--radius-chip);
+  --bo-r-tree: var(--radius-xs);
+  --bo-r-pill: var(--radius-pill);
+  --bo-dur-fast: var(--bhrigu-duration-fast);
+  --bo-dur-slow: var(--bhrigu-duration-slow);
+  --bo-shadow-focus: var(--shadow-focus-ring);
+  --bo-shadow-panel: var(--shadow-panel);
+  --bo-shadow-menu: var(--shadow-menu);
+}

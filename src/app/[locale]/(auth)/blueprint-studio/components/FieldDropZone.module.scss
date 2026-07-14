@@ -1,0 +1,32 @@
+.fieldDropZone {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6, 6px);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px dashed var(--bhrigu-grey-00);
+  border-radius: var(--radius-sm);
+  color: var(--bhrigu-grey-dark);
+  font-size: 13px;
+  background: transparent;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+  cursor: default;
+  user-select: none;
+}
+
+.fieldDropZoneActive {
+  border-color: #8a3ffc; // Field colour
+  color: #8a3ffc;
+  background: rgba(138, 63, 252, 0.04);
+}
+
+// Full hover state when the dragged field tile is directly over this zone
+.fieldDropZoneOver {
+  border-color: #42be65 !important; // Success State
+  border-style: solid !important;
+  color: #198038 !important;
+  background: rgba(66, 190, 101, 0.08) !important;
+  box-shadow: 0 0 0 2px rgba(66, 190, 101, 0.25);
+}

@@ -1,0 +1,128 @@
+// ---------------------------------------------------------------------------
+// ShortcutCenter — collapsed chip + floating expanded panel
+// ---------------------------------------------------------------------------
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+// ---------------------------------------------------------------------------
+// Collapsed chip
+// ---------------------------------------------------------------------------
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+  padding: var(--spacing-16, 16px) var(--spacing-8, 8px);
+  height: 32px;
+  background: var(--bhrigu-white, #fff);
+  border-radius: var(--spacing-8, 8px);
+  border: 1px solid var(--bhrigu-grey-00, #d9d9d9);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: #034666;
+  }
+}
+
+.chipLabel {
+  color: #034666;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+// ---------------------------------------------------------------------------
+// Expanded floating panel
+// ---------------------------------------------------------------------------
+.panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 219px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 16px;
+  outline: 1px #d9d9d9 solid;
+  outline-offset: -1px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 200;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+// ---------------------------------------------------------------------------
+// Shortcut rows
+// ---------------------------------------------------------------------------
+.row {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 16px;
+  background: #fff;
+}
+
+.rowFirst {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: #c6c6c6;
+}
+
+.kbd {
+  color: #2d2d2d;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rowLabel {
+  flex: 1 1 0;
+  color: #2d2d2d;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.16px;
+}
+
+// ---------------------------------------------------------------------------
+// "Add a Shortcut" button
+// ---------------------------------------------------------------------------
+.addBtn {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 32px;
+  padding: 4px 13px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #034666;
+  color: #034666;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: default;
+
+  svg {
+    flex-shrink: 0;
+    fill: #000;
+  }
+
+  span {
+    flex: 1 1 0;
+  }
+}

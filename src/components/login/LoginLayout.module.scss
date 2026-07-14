@@ -1,0 +1,132 @@
+// =============================================================================
+// Login Layout — split screen matching Figma node 610:38208
+// Figma frame: 1440×1024, background image: 830×1024 (57.6% of width)
+// Form card: 558px fixed width, vertically centered, overlapping the background
+// =============================================================================
+
+.layout {
+  display: flex;
+  height: 100vh;
+  background-color: var(--color-bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+// =============================================================================
+// Left panel — positions the form card, vertically centered
+// The card is positioned absolutely so it can overlap the background
+// =============================================================================
+
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  // Figma: card left edge at ~8.33% of 1440 = ~120px, card is 558px
+  // so the panel needs to be wide enough to hold the card + overlap
+  width: 45%;
+  min-width: 480px;
+  padding: var(--spacing-32);
+  position: relative;
+  z-index: 2;
+}
+
+.toastArea {
+  position: absolute;
+  top: var(--spacing-16);
+  left: var(--spacing-32);
+  right: var(--spacing-32);
+  z-index: 10;
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  // Figma gap is 88px, but we're missing Email + Password fields (~200px).
+  // Compensate by increasing the gap so the card height stays close to the
+  // Figma reference at 1440×1024.
+  gap: 176px;
+  width: 558px;
+  padding: var(--spacing-32);
+  background-color: var(--bhrigu-primary-light);
+  border-radius: var(--radius-lg);
+  // Push the card to the right so it overlaps the background panel.
+  // Figma shows ~82px overlap; use -140px margin to achieve a similar effect.
+  margin-left: auto;
+  margin-right: -110px;
+}
+
+// =============================================================================
+// Company Logo placeholder
+// =============================================================================
+
+.companyLogo {
+  font-family: var(--font-family-primary);
+  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+// =============================================================================
+// Form content area
+// =============================================================================
+
+.formContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+// =============================================================================
+// Footer
+// =============================================================================
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.footerBrand {
+  flex-shrink: 0;
+}
+
+.footerText {
+  flex: 1;
+
+  p {
+    margin: 0;
+    font-family: var(--font-family-primary);
+    font-size: 14px;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-normal);
+  }
+}
+
+// =============================================================================
+// Right panel — decorative background
+// Figma: 830px out of 1440px = 57.6%
+// =============================================================================
+
+.background {
+  min-width: 60%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9f9f9;
+}
+
+.backgroundSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin-top: 15%;
+  margin-left: -8%;
+  transform: scale(1.3);
+}

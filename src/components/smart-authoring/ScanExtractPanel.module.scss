@@ -1,0 +1,95 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid #d9d9d9;
+}
+
+.cardHeader {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d2d2d;
+  margin: 0;
+}
+
+.dropZone {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 11.5rem;
+  padding: 1rem 0;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid #d9d9d9;
+  cursor: default;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dropZoneDragOver {
+  border-color: var(--cds-border-interactive, #0f62fe);
+  background: var(--cds-layer-hover-01, #e8e8e8);
+}
+
+.icon {
+  color: var(--cds-icon-secondary, #525252);
+}
+
+.dropText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dropLabel {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2d2d2d;
+  margin: 0;
+  text-align: center;
+}
+
+.dropSubLabel {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #2d2d2d;
+  margin: 0;
+  text-align: center;
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadButton {
+  &#{&} {
+    width: 30%;
+    max-inline-size: 30%;
+    border-radius: 0.5rem;
+    border-color: #034666;
+    color: var(--Bhrigu-Tertiary, #034666);
+    padding-inline: 13px;
+  }
+
+  &#{&}:hover {
+    background: var(--Bhrigu-Primary, #008aad);
+    border-color: var(--Bhrigu-Primary, #008aad);
+    color: #ffffff;
+  }
+}

@@ -1,0 +1,552 @@
+// =============================================================================
+// Lifecycle Template Editor Styles
+// =============================================================================
+
+.editorLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+// ── Header bar ────────────────────────────────────────────────────────────────
+
+.headerCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-12) var(--spacing-16);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default);
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
+.headerTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-brand-bold);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.unsavedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--bhrigu-warning-icon);
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: 1000px;
+  background: var(--bhrigu-warning-bg);
+}
+
+// ── Warning banner ────────────────────────────────────────────────────────────
+
+.warningBanner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12) var(--spacing-16);
+  background: var(--bhrigu-warning-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bhrigu-warning-icon);
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.warningHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bhrigu-warning-icon);
+}
+
+.warningRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+.warningLink {
+  color: var(--bhrigu-primary);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--bhrigu-tertiary);
+  }
+}
+
+// ── Panels container ──────────────────────────────────────────────────────────
+
+.panelsContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--spacing-16);
+  align-items: stretch;
+}
+
+@media (max-width: 1200px) {
+  .panelsContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Panel card ────────────────────────────────────────────────────────────────
+
+.panelCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default);
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.panelTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-brand-bold);
+  margin: 0;
+}
+
+.panelCount {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-left: var(--spacing-8);
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  overflow-y: auto;
+  max-height: 480px;
+}
+
+.addButton {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--bhrigu-primary);
+  padding: var(--spacing-8);
+
+  &:hover {
+    color: var(--bhrigu-tertiary);
+  }
+}
+
+// ── State row ─────────────────────────────────────────────────────────────────
+
+.stateRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  transition: all 150ms ease-in-out;
+
+  &:hover {
+    background: var(--color-bg-secondary);
+  }
+}
+
+.stateRowActive {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-active);
+  box-shadow: var(--shadow-nav-active);
+}
+
+.stateCode {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--color-text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stateName {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stateInitialRadio {
+  flex-shrink: 0;
+}
+
+.stateRefCount {
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.removeBtn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: all 150ms ease-in-out;
+
+  &:hover {
+    background: var(--bhrigu-error-light);
+    color: var(--bhrigu-error);
+  }
+}
+
+// ── Property row ──────────────────────────────────────────────────────────────
+
+.propertyRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  transition: all 150ms ease-in-out;
+
+  &:hover {
+    background: var(--color-bg-secondary);
+  }
+}
+
+.propertyHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.propertyCode {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--color-text-secondary);
+}
+
+.propertyName {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.propertyType {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: 1000px;
+  background: var(--bhrigu-primary-light);
+  color: var(--bhrigu-primary);
+}
+
+.propertyFlags {
+  display: flex;
+  gap: var(--spacing-4);
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+}
+
+// ── Transition card ───────────────────────────────────────────────────────────
+
+.transitionCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  transition: all 150ms ease-in-out;
+
+  &:hover {
+    background: var(--color-bg-secondary);
+  }
+}
+
+.transitionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.transitionName {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-brand-bold);
+}
+
+// ── Mini diagram (from → name → to) ──────────────────────────────────────────
+
+.miniDiagram {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+  padding: var(--spacing-4) 0;
+}
+
+.miniChip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: 1000px;
+  background: var(--bhrigu-highlight);
+  color: var(--bhrigu-tertiary);
+}
+
+.miniArrow {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+
+.miniLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--bhrigu-primary);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-xs);
+  background: var(--bhrigu-primary-light);
+}
+
+// ── Collapsible section ───────────────────────────────────────────────────────
+
+.collapsibleSection {
+  border-top: 1px solid var(--color-border-default);
+  padding-top: var(--spacing-8);
+}
+
+.collapsibleToggle {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  width: 100%;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.collapsibleBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-8);
+}
+
+.expiryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: 0.6875rem;
+  color: var(--bhrigu-warning-icon);
+}
+
+// ── Inline form row ───────────────────────────────────────────────────────────
+
+.inlineFormRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.inlineField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex: 1;
+  min-width: 120px;
+}
+
+.inlineLabel {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.16px;
+}
+
+.inlineInput {
+  height: 32px;
+  padding: 0 var(--spacing-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  outline: none;
+  transition: all 150ms ease-in-out;
+
+  &:focus {
+    border-color: var(--bhrigu-primary);
+    box-shadow: 0 0 0 1px var(--bhrigu-primary);
+  }
+}
+
+.inlineSelect {
+  height: 32px;
+  padding: 0 var(--spacing-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  cursor: pointer;
+  outline: none;
+  transition: all 150ms ease-in-out;
+
+  &:focus {
+    border-color: var(--bhrigu-primary);
+    box-shadow: 0 0 0 1px var(--bhrigu-primary);
+  }
+}
+
+.inlineCheckbox {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+// ── Help text ─────────────────────────────────────────────────────────────────
+
+.helpText {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+// ── Empty state ───────────────────────────────────────────────────────────────
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-32) var(--spacing-16);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.emptyStateText {
+  font-size: 0.875rem;
+}
+
+// ── Publish dialog ────────────────────────────────────────────────────────────
+
+.publishDialog {
+  :global(.cds--modal-container) {
+    border-radius: var(--radius-lg);
+  }
+}
+
+.publishForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+// ── Inline warning ────────────────────────────────────────────────────────────
+
+.inlineWarning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  font-size: 0.75rem;
+  color: var(--bhrigu-error);
+  line-height: 1.4;
+  padding: var(--spacing-4) 0;
+}
+
+// ── Tag ───────────────────────────────────────────────────────────────────────
+
+.versionTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: 1000px;
+  background: var(--bhrigu-primary-light);
+  color: var(--bhrigu-primary);
+}
+
+.archivedTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: 1000px;
+  background: var(--bhrigu-error-light);
+  color: var(--bhrigu-error);
+}

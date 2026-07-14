@@ -1,0 +1,55 @@
+/* PublishDialog.scss */
+
+.lf-publish {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-24);
+  display: flex; flex-direction: column;
+  gap: var(--spacing-16);
+  animation: lf-pop-in 160ms ease;
+}
+.lf-publish__title { margin: 0; font-size: 20px; font-weight: 700; }
+.lf-publish__intro { margin: 0; font-size: 13px; color: var(--color-text-secondary); text-wrap: pretty; }
+.lf-publish__req {
+   color: var(--bhrigu-error); 
+   display: contents;
+  }
+.lf-publish__warn {
+  background: var(--bhrigu-warning-bg);
+  color: var(--bhrigu-secondary);
+  border: 1px solid var(--bhrigu-secondary);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-12);
+  font-size: 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.lf-publish__error {
+  background: var(--bhrigu-error-light);
+  color: var(--bhrigu-error);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-12);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lf-publish__actions {
+  display: flex; justify-content: flex-end; gap: var(--spacing-8);
+}
+
+.lf-esig {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-12);
+  background: var(--color-bg-secondary);
+  display: flex; flex-direction: column;
+  gap: var(--spacing-8);
+}
+.lf-esig__head {
+  display: flex; align-items: center; gap: var(--spacing-8);
+}
+.lf-esig__head strong { display: block; font-size: 13px; }
+.lf-esig__head small { display: block; font-size: 10px; color: var(--color-text-subtle); letter-spacing: 0.04em; }
+.lf-esig__lock { font-size: 18px; }
+.lf-esig__hint { font-size: 11px; color: var(--color-text-secondary); }

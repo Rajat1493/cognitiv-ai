@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Environmental Monitoring Report",
+  "type": "object",
+  "__ocr_confidence": 0.97,
+  "__field_ocr_confidence": {
+    "alert_number": 0.99,
+    "number": 0.95
+  },
+  "__file_type": "pdf",
+  "__schema_family_id": "env-monitoring-v1",
+  "__schema_version": "1.0.0",
+  "required": ["alert_number", "sample_sites"],
+  "properties": {
+    "alert_number": {
+      "type": "string",
+      "title": "Alert Number"
+    },
+    "number": {
+      "type": "string",
+      "title": "Number"
+    },
+    "previous_result_1": {
+      "type": "object",
+      "title": "Previous Result 1",
+      "properties": {
+        "value": {
+          "type": "string",
+          "title": "Value"
+        },
+        "unit": {
+          "type": "string",
+          "title": "Unit"
+        }
+      }
+    },
+    "sample_sites": {
+      "type": "array",
+      "title": "Sample Sites",
+      "items": {
+        "type": "object",
+        "required": ["sample_site"],
+        "properties": {
+          "sample_site": {
+            "type": "string",
+            "title": "Sample Site"
+          },
+          "non_viable_0_5_um": {
+            "type": "number",
+            "title": "Non Viable 0.5 um"
+          }
+        }
+      }
+    }
+  }
+}

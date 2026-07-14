@@ -1,0 +1,121 @@
+.wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  position: relative;
+  align-self: flex-start;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--bhrigu-grey-dark);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+}
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-12);
+  height: 30px;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-sm);
+  background: var(--bhrigu-white);
+  color: var(--bhrigu-black-ink);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+  padding: var(--spacing-4) var(--spacing-8);
+
+  &:hover:not(:disabled) {
+    border-color: var(--bhrigu-primary);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.triggerOpen {
+  border-color: var(--bhrigu-primary);
+}
+
+.triggerValue {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex: 1;
+  overflow: hidden;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.placeholder {
+  color: var(--bhrigu-grey-dark);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--bhrigu-black-ink);
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  z-index: 200;
+  background: var(--bhrigu-white);
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  margin: 0;
+  padding: var(--spacing-4) 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  padding: var(--spacing-8) var(--spacing-12);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--bhrigu-black-ink);
+  text-align: left;
+
+  &:hover {
+    background: var(--bhrigu-primary-light);
+    color: var(--bhrigu-primary);
+  }
+}
+
+.optionSelected {
+  background: var(--bhrigu-primary-light);
+  color: var(--bhrigu-primary);
+  font-weight: 500;
+}
+
+.optionCheck {
+  margin-left: auto;
+  flex-shrink: 0;
+}

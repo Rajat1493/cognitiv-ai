@@ -1,0 +1,831 @@
+.node {
+  border: 1px solid var(--node-border, var(--bhrigu-grey-00));
+  border-radius: var(--radius-md); // 16px
+  padding: var(--spacing-8) var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  background: var(--bhrigu-white);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover {
+    background: var(--bhrigu-grey-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.nodeSelected {
+  background: var(--bhrigu-primary-light, #d4f1f8);
+
+  &:hover {
+    background: var(--bhrigu-primary-light, #d4f1f8);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Header row
+// ---------------------------------------------------------------------------
+
+.nodeRow {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  gap: var(--spacing-8);
+}
+
+.nodeLeft {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: var(--spacing-8);
+}
+
+.nodeRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.dragHandle {
+  display: flex;
+  align-items: center;
+  color: var(--bhrigu-grey-dark);
+  flex-shrink: 0;
+  cursor: grab;
+
+  svg {
+    fill: var(--bhrigu-grey-dark);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.nodeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-sm); // 8px
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.nodeName {
+  font-size: 16px;
+  color: var(--bhrigu-black-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.nodeNamePlaceholder {
+  font-size: 16px;
+  color: var(--bhrigu-placeholder); // #94a3b8
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.errorChip {
+  display: flex;
+  height: 24px;
+  padding: var(--spacing-4) var(--spacing-8);
+  align-items: center;
+  border-radius: 1000px;
+  border: 1px solid var(--Error-State, #d64545);
+  background: var(--Bhrigu-Error-Light, #ffcaca);
+  gap: var(--spacing-4);
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--Error-State, #d64545);
+  white-space: nowrap;
+  cursor: text;
+}
+
+// Reset <button> to look like the .nodeName span (used for blueprint root single-click rename)
+.nodeNameBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: text;
+  text-align: left;
+  line-height: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+.nodeActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  border: none;
+  background: transparent;
+  color: var(--bhrigu-grey-dark);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+  flex-shrink: 0;
+
+  svg {
+    fill: var(--bhrigu-grey-dark);
+  }
+
+  &:hover {
+    background: var(--bhrigu-grey-00);
+    color: var(--bhrigu-black-ink);
+
+    svg {
+      fill: var(--bhrigu-black-ink);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.chevronExpanded {
+  transition: transform 200ms ease;
+  transform: rotate(0deg);
+}
+
+.chevronCollapsed {
+  transition: transform 200ms ease;
+  transform: rotate(180deg);
+}
+
+.renameWrapper {
+  display: flex;
+  padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+  align-items: center;
+  gap: var(--spacing-0, 0);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.renameErrorChip {
+  display: flex;
+  height: 24px;
+  padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-shrink: 0;
+  color: #d64545;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 1000px;
+  border: 1px solid var(--Error-State, #d64545);
+  background: var(--Bhrigu-Error-Light, #ffcaca);
+}
+
+.renameInput {
+  flex: 1;
+  min-width: 0;
+
+  :global(.cds--text-input-wrapper) {
+    width: 100%;
+  }
+
+  :global(.cds--text-input) {
+    border: none;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+  }
+
+  :global(.cds--text-input:focus) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  // Suppress Carbon's red invalid border/outline
+  :global(.cds--text-input[data-invalid]) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  :global(.cds--text-input__invalid-icon) {
+    display: none;
+  }
+
+  :global(.cds--text-input::placeholder) {
+    color: #94a3b8;
+    font-size: 16px;
+    font-family: var(--font-family-primary);
+    font-weight: 400;
+  }
+}
+
+.columnBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.depthChipWarning {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid #ca8a04;
+  border-radius: 1000px;
+  background: #fef9c3;
+  color: #7a4f00;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.depthChipError {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid #d64545;
+  border-radius: 1000px;
+  background: #ffcaca;
+  color: #a8071a;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nodeDepthWarning {
+  border-left: 3px dashed #ca8a04 !important;
+}
+
+.nodeDepthMax {
+  border-left: 3px dashed #d64545 !important;
+}
+
+.nodeChildren {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  // paddingLeft is set via inline style: 20px per depth level
+}
+
+.nodeDropValid {
+  border-color: #42be65 !important; // Success State
+  box-shadow: 0 0 0 2px rgba(66, 190, 101, 0.25);
+  background: rgba(66, 190, 101, 0.06) !important;
+}
+
+.nodeDropInvalid {
+  border-style: dashed !important;
+  border-color: #d64545 !important; // Error State
+  box-shadow: 0 0 0 2px rgba(214, 69, 69, 0.2);
+  background: rgba(214, 69, 69, 0.04) !important;
+
+  // Rejection tooltip shown via data attribute
+  position: relative;
+
+  &[data-drop-reason]::after {
+    content: attr(data-drop-reason);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    max-width: 280px;
+    padding: 6px 10px;
+    background: #2d2d2d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    border-radius: 6px;
+    white-space: normal;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.stepConnector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: var(--spacing-4) 0;
+  // Indent to align with node header (not the full left edge)
+  margin-left: 20px;
+  width: fit-content;
+  min-width: 48px;
+  pointer-events: none;
+}
+
+.stepConnectorDragActive {
+  pointer-events: all;
+  cursor: copy;
+}
+
+.stepConnectorLine {
+  width: 2px;
+  height: 10px;
+  background: var(--bhrigu-grey-00);
+  border-radius: 1px;
+  transition: background-color 120ms ease;
+
+  .stepConnectorDragActive & {
+    background: var(--bhrigu-primary);
+    height: 14px;
+  }
+
+  .stepConnectorOver & {
+    background: #b57a00; // Decision colour
+  }
+}
+
+.stepConnectorBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 3px 8px;
+  border-radius: 1000px;
+  background: var(--bhrigu-grey-light);
+  color: var(--bhrigu-grey-dark);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    transform 120ms ease;
+
+  svg {
+    fill: var(--bhrigu-grey-dark);
+    transition: fill 120ms ease;
+  }
+
+  .stepConnectorDragActive & {
+    background: #fff8e6;
+    color: #b57a00;
+    border: 1px dashed #b57a00;
+
+    svg {
+      fill: #b57a00;
+    }
+  }
+}
+
+.stepConnectorBadgeOver {
+  background: #b57a00 !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  transform: scale(1.05);
+
+  svg {
+    fill: #fff !important;
+  }
+}
+
+.stepConnectorLabel {
+  white-space: nowrap;
+}
+
+.stepConnectorOver {
+  .stepConnectorLine {
+    background: #b57a00;
+  }
+}
+
+.decisionGateway {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) 0 var(--spacing-4);
+  border-top: 1px solid var(--bhrigu-grey-light);
+  margin-top: var(--spacing-4);
+}
+
+.decisionCondition {
+  font-size: 13px;
+  color: var(--bhrigu-grey-dark);
+  text-align: center;
+  margin: 0;
+  font-style: italic;
+}
+
+.decisionOutcomes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.decisionOutcomeCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid transparent;
+  transition: opacity 120ms ease;
+}
+
+.decisionOutcomePass {
+  background: #defbe6;
+  border-color: #42be65;
+}
+
+.decisionOutcomeFail {
+  background: #ffcaca;
+  border-color: #d64545;
+}
+
+.decisionOutcomeCustom {
+  background: var(--bhrigu-grey-light);
+  border-color: var(--bhrigu-grey-00);
+}
+
+.decisionOutcomeLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex: 1;
+  min-width: 0;
+}
+
+.decisionOutcomeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.decisionOutcomeLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bhrigu-black-ink);
+  line-height: 1.2;
+}
+
+.decisionOutcomeNext {
+  font-size: 11px;
+  color: var(--bhrigu-grey-dark);
+  line-height: 1.2;
+}
+
+.outcomeIconPass {
+  fill: #198038;
+  flex-shrink: 0;
+}
+
+.outcomeIconFail {
+  fill: #d64545;
+  flex-shrink: 0;
+}
+
+.outcomeIconCustom {
+  font-size: 10px;
+  color: var(--bhrigu-grey-dark);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.outcomeRemoveBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--bhrigu-grey-dark);
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition:
+    opacity 120ms ease,
+    background-color 120ms ease;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.08);
+  }
+}
+
+.addOutcomeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  align-self: center;
+  padding: var(--spacing-4) var(--spacing-12);
+  border: 1px dashed var(--bhrigu-grey-00);
+  border-radius: 1000px;
+  background: transparent;
+  color: var(--bhrigu-grey-dark);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &:hover {
+    background: var(--bhrigu-grey-light);
+    border-color: var(--bhrigu-grey-dark);
+    color: var(--bhrigu-black-ink);
+  }
+}
+
+.requiredDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d64545; // Error State
+  color: #fff;
+  flex-shrink: 0;
+
+  svg {
+    fill: #fff;
+  }
+}
+
+.inlineAddBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6, 6px);
+  padding: var(--spacing-8, 8px) var(--spacing-12, 12px);
+  border: 1px dashed var(--bhrigu-grey-00, #d9d9d9);
+  border-radius: var(--radius-sm, 8px);
+  color: var(--bhrigu-grey-dark, #6f6f6f);
+  font-size: 13px;
+  background: transparent;
+  cursor: default;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+  text-align: left;
+  user-select: none;
+
+  svg {
+    flex-shrink: 0;
+    fill: currentcolor;
+  }
+}
+
+.inlineShortcutRow {
+  display: flex;
+  padding: 0 var(--spacing-16, 16px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
+}
+
+.inlineAddStepBtn {
+  display: flex;
+  align-self: stretch;
+  height: 64px;
+  padding: var(--spacing-16, 16px);
+  background: var(--bhrigu-white, #fff);
+  border-radius: var(--radius-md, 16px);
+  outline: 1px dashed #aeaeae;
+  outline-offset: -1px;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+  width: 100%;
+  border: none;
+  cursor: default;
+  transition:
+    outline-color 120ms ease,
+    background-color 120ms ease;
+  text-align: left;
+  user-select: none;
+
+  svg {
+    fill: #94a3b8;
+    flex-shrink: 0;
+  }
+
+  span {
+    color: #94a3b8;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: var(--font-family-primary);
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.inlineAddStepBtnActive {
+  outline-color: #ff832b;
+  background: rgba(255, 131, 43, 0.04);
+}
+
+.inlineFragmentBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px var(--spacing-8, 8px);
+  border: none;
+  border-radius: var(--radius-sm, 8px);
+  color: #c72ead; // Fragment purple
+  font-size: 12px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+
+  svg {
+    fill: currentcolor;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: rgba(199, 46, 173, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary, #008aad);
+    outline-offset: 2px;
+  }
+}
+
+.nodeIcon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.fieldValueRow {
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--bhrigu-grey-light);
+}
+
+.fieldValueInput {
+  width: 100%;
+
+  :global(.cds--text-input-wrapper) {
+    width: 100%;
+  }
+}
+
+.outcomeCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.outcomeCardActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-shrink: 0;
+}
+
+.outcomeDisplayOrder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 1000px;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--bhrigu-grey-dark);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.outcomeEscalateBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--bhrigu-grey-dark);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: var(--bhrigu-grey-00);
+  }
+}
+
+.outcomeEscalateBtnActive {
+  background: #ffd700 !important;
+  color: #7a4f00 !important;
+  border-color: #b57a00 !important;
+}
+
+.outcomeEscalated {
+  border-style: dashed !important;
+  border-color: #b57a00 !important;
+  background: #fff8e1 !important;
+}
+
+.outcomeEscalatedBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 1000px;
+  background: #b57a00;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: var(--spacing-4);
+  align-self: flex-start;
+}
+
+.outcomeExpression {
+  margin-top: var(--spacing-6, 6px);
+
+  :global(.cds--label) {
+    font-size: 11px;
+    color: var(--bhrigu-grey-dark);
+    margin-bottom: 2px;
+  }
+}
+
+.outcomeExprInput {
+  width: 100%;
+
+  :global(.cds--text-input-wrapper) {
+    width: 100%;
+  }
+}
+
+.outcomeLabelBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bhrigu-black-ink);
+  cursor: text;
+  text-align: left;
+  line-height: 1.2;
+
+  &:hover {
+    text-decoration: underline dotted;
+  }
+}
+
+.outcomeLabelInput {
+  width: 120px;
+  flex-shrink: 0;
+
+  :global(.cds--text-input-wrapper) {
+    width: 100%;
+  }
+}
+
+.addOutcomeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: solid;
+}

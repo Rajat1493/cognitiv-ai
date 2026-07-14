@@ -1,0 +1,146 @@
+.cardLink {
+  text-decoration: none;
+}
+
+.card {
+  padding: 16px !important;
+  box-sizing: border-box;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.topSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idSection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.entryIdLabel {
+  font-size: 14px;
+  color: var(--bhrigu-black);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.entryIdValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bhrigu-black);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagGroup {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.aiPickTag {
+  background-color: var(--bhrigu-tertiary) !important;
+  color: var(--bhrigu-white) !important;
+}
+
+.fromScratchTag {
+  background-color: var(--bhrigu-tertiary) !important;
+  color: var(--bhrigu-white) !important;
+}
+
+.version {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--bhrigu-grey-dark);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.detailsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detailRowHidden {
+  visibility: hidden;
+}
+
+.detailIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--bhrigu-black);
+}
+
+.detailContent {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--bhrigu-black);
+  min-width: 0;
+}
+
+.detailLabel {
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.detailValue {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.confidenceRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.confidenceSuccess {
+  color: var(--bhrigu-success);
+}
+
+.confidenceWarning {
+  color: var(--bhrigu-secondary);
+}
+
+.confidenceError {
+  color: var(--bhrigu-error);
+}
+
+.confidenceValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bhrigu-black);
+}

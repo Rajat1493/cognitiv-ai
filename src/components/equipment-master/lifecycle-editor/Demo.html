@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lifecycle Template Editor — QbDVision</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+
+<style>
+:root {
+  --lf-primary: #008aad;
+  --lf-primary-dark: #034666;
+  --lf-primary-light: #d4f1f8;
+  --lf-accent: #b57a00;
+
+  --lf-surface: #ffffff;
+  --lf-surface-alt: #f9f9f9;
+  --lf-surface-sunken: #f4f4f4;
+  --lf-border: #d9d9d9;
+  --lf-border-strong: #b3b3b3;
+  --lf-divider: #f0f0f0;
+
+  --lf-text: #2d2d2d;
+  --lf-text-muted: #6f6f6f;
+  --lf-text-subtle: #9e9e9e;
+
+  --lf-success: #16a34a;
+  --lf-success-bg: #dcfce7;
+  --lf-warn: #b57a00;
+  --lf-warn-bg: #fff5d6;
+  --lf-error: #d64545;
+  --lf-error-bg: #ffcaca;
+  --lf-info: #008aad;
+  --lf-info-bg: #d4f1f8;
+
+  --lf-radius-sm: 6px;
+  --lf-radius-md: 10px;
+  --lf-radius-lg: 16px;
+  --lf-radius-pill: 1000px;
+
+  --lf-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --lf-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --lf-shadow-3: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  --lf-space-1: 4px;
+  --lf-space-2: 8px;
+  --lf-space-3: 12px;
+  --lf-space-4: 16px;
+  --lf-space-5: 20px;
+  --lf-space-6: 24px;
+  --lf-space-8: 32px;
+
+  --lf-font: 'Roboto', system-ui, -apple-system, sans-serif;
+  --lf-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--lf-font);
+  color: var(--lf-text);
+  background: var(--lf-surface-sunken);
+  font-size: 14px;
+  line-height: 1.45;
+}
+code, .mono { font-family: var(--lf-font-mono); }
+
+.lf-btn-reset { background: transparent; border: none; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+
+/* ============ Buttons ============ */
+.lf-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-weight: 500; font-size: 13px;
+  padding: 7px 14px;
+  border-radius: var(--lf-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms, color 120ms, box-shadow 120ms;
+  white-space: nowrap;
+}
+.lf-btn--primary { background: var(--lf-primary); color: #fff; }
+.lf-btn--primary:hover { background: var(--lf-primary-dark); }
+.lf-btn--primary:disabled { background: var(--lf-text-subtle); cursor: not-allowed; }
+.lf-btn--secondary { background: var(--lf-surface); color: var(--lf-primary); border-color: var(--lf-primary); }
+.lf-btn--secondary:hover { background: var(--lf-primary-light); }
+.lf-btn--ghost { background: transparent; color: var(--lf-text-muted); border-color: var(--lf-border); }
+.lf-btn--ghost:hover { background: var(--lf-surface-alt); color: var(--lf-text); }
+.lf-btn--danger-ghost { background: transparent; color: var(--lf-error); border-color: var(--lf-error); }
+.lf-btn--danger-ghost:hover { background: var(--lf-error-bg); }
+.lf-btn--sm { padding: 5px 10px; font-size: 12px; }
+
+/* ============ Inputs ============ */
+.lf-input, .lf-select, .lf-textarea {
+  width: 100%;
+  font: inherit; font-size: 13px;
+  padding: 7px 10px;
+  border-radius: var(--lf-radius-sm);
+  border: 1px solid var(--lf-border);
+  background: var(--lf-surface);
+  color: var(--lf-text);
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.lf-input:focus, .lf-select:focus, .lf-textarea:focus {
+  outline: none;
+  border-color: var(--lf-primary);
+  box-shadow: 0 0 0 3px var(--lf-primary-light);
+}
+.lf-textarea { resize: vertical; font-family: inherit; }
+.lf-label {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 12px; font-weight: 500;
+  color: var(--lf-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lf-label .lf-input,
+.lf-label .lf-select,
+.lf-label .lf-textarea {
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--lf-text);
+  font-weight: 400;
+}
+.lf-checkbox {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; cursor: pointer;
+}
+.lf-checkbox input { accent-color: var(--lf-primary); }
+
+.lf-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: var(--lf-radius-pill);
+  background: var(--lf-info-bg); color: var(--lf-primary-dark);
+  white-space: nowrap;
+}
+
+/* ============ Layout ============ */
+.lf-root { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ============ Header ============ */
+.lf-header {
+  background: var(--lf-surface);
+  border-bottom: 1px solid var(--lf-divider);
+  box-shadow: var(--lf-shadow-1);
+  padding: var(--lf-space-3) var(--lf-space-6);
+  display: flex; align-items: center; gap: var(--lf-space-3);
+  position: sticky; top: 0; z-index: 50;
+}
+.lf-header__back { width: 36px; height: 36px; border-radius: 50%; color: var(--lf-text-muted); }
+.lf-header__back:hover { background: var(--lf-surface-alt); color: var(--lf-text); }
+.lf-header__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lf-header__crumbs { font-size: 11px; color: var(--lf-text-subtle); display: flex; gap: 6px; align-items: center; text-transform: uppercase; letter-spacing: 0.06em; }
+.lf-header__crumbs span:not(:last-child)::after { content: '›'; margin-left: 6px; color: var(--lf-text-subtle); }
+.lf-header__title { display: flex; align-items: center; gap: 10px; }
+.lf-header__title h1 { margin: 0; font-size: 18px; font-weight: 700; color: var(--lf-text); }
+.lf-header__class { font-size: 13px; color: var(--lf-text-muted); }
+.lf-header__pill {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--lf-radius-pill);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.lf-header__pill--draft { background: var(--lf-warn-bg); color: var(--lf-warn); }
+.lf-header__pill--active { background: var(--lf-success-bg); color: var(--lf-success); }
+.lf-header__pill--archived { background: var(--lf-surface-sunken); color: var(--lf-text-muted); }
+.lf-header__sub { font-size: 11px; color: var(--lf-text-muted); display: flex; gap: 8px; align-items: center; }
+.lf-header__dirty { color: var(--lf-warn); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.lf-header__dirty::before { content: '●'; }
+.lf-header__actions { display: flex; gap: var(--lf-space-2); align-items: center; }
+
+/* ============ Validation banner ============ */
+.lf-vbanner {
+  background: var(--lf-warn-bg);
+  border-bottom: 1px solid var(--lf-warn);
+  padding: var(--lf-space-3) var(--lf-space-6);
+}
+.lf-vbanner--errors { background: var(--lf-error-bg); border-color: var(--lf-error); }
+.lf-vbanner__head { display: flex; align-items: center; gap: var(--lf-space-2); cursor: pointer; user-select: none; }
+.lf-vbanner__icon { font-size: 18px; }
+.lf-vbanner__title { font-weight: 700; font-size: 13px; }
+.lf-vbanner--errors .lf-vbanner__title { color: var(--lf-error); }
+.lf-vbanner__caret { margin-left: auto; transition: transform 120ms; font-size: 12px; color: var(--lf-text-muted); }
+.lf-vbanner.is-open .lf-vbanner__caret { transform: rotate(180deg); }
+.lf-vbanner__list {
+  list-style: none; margin: var(--lf-space-3) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--lf-space-2);
+}
+.lf-vbanner__list li button {
+  width: 100%;
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid transparent;
+  border-radius: var(--lf-radius-sm);
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+.lf-vbanner__list li button:hover { background: var(--lf-surface); border-color: var(--lf-border); }
+.lf-vbanner__sev {
+  font-size: 9px; font-weight: 700;
+  padding: 2px 6px; border-radius: 3px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+.lf-vbanner__sev--error { background: var(--lf-error); color: #fff; }
+.lf-vbanner__sev--warn { background: var(--lf-warn); color: #fff; }
+
+/* ============ Grid ============ */
+.lf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--lf-space-4);
+  padding: var(--lf-space-4) var(--lf-space-6) var(--lf-space-8);
+  align-items: start;
+}
+
+/* ============ Panels ============ */
+.lf-panel {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-md);
+  box-shadow: var(--lf-shadow-1);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.lf-panel__head {
+  padding: var(--lf-space-4) var(--lf-space-4) var(--lf-space-3);
+  border-bottom: 1px solid var(--lf-divider);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+}
+.lf-panel__title { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--lf-text); }
+.lf-panel__sub { margin: 4px 0 0; font-size: 12px; color: var(--lf-text-muted); text-wrap: pretty; }
+.lf-panel__count {
+  flex-shrink: 0;
+  font-size: 11px; font-weight: 700;
+  background: var(--lf-primary-light);
+  color: var(--lf-primary-dark);
+  padding: 3px 10px;
+  border-radius: var(--lf-radius-pill);
+}
+
+/* ============ State row ============ */
+.lf-state-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: var(--lf-space-3);
+  align-items: center;
+  padding: var(--lf-space-3) var(--lf-space-4);
+  border-bottom: 1px solid var(--lf-divider);
+  transition: background 200ms;
+}
+.lf-state-row:hover { background: var(--lf-surface-alt); }
+.lf-state-row.is-focused { background: var(--lf-warn-bg); }
+.lf-state-row.is-initial { background: linear-gradient(to right, var(--lf-success-bg) 0%, transparent 60%); }
+.lf-state-row__radio input { accent-color: var(--lf-success); }
+.lf-state-row__main { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+.lf-state-row__name { font-weight: 600; font-size: 13px; color: var(--lf-text); }
+.lf-state-row__code { font-family: var(--lf-font-mono); font-size: 11px; color: var(--lf-text-subtle); }
+.lf-state-row__badge {
+  font-size: 9px; font-weight: 700;
+  padding: 2px 6px; border-radius: 3px;
+  background: var(--lf-success); color: #fff;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.lf-state-row__remove {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  font-size: 16px; color: var(--lf-text-subtle);
+}
+.lf-state-row__remove:hover { background: var(--lf-error-bg); color: var(--lf-error); }
+
+.lf-add-row { padding: var(--lf-space-3) var(--lf-space-4); border-top: 1px solid var(--lf-divider); display: flex; gap: var(--lf-space-2); }
+.lf-add-row .lf-input { flex: 1; }
+.lf-add-row__error { padding: 4px var(--lf-space-4); font-size: 11px; color: var(--lf-error); }
+
+/* ============ Property / transition card shared ============ */
+.lf-prop {
+  padding: var(--lf-space-3) var(--lf-space-4);
+  border-bottom: 1px solid var(--lf-divider);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.lf-prop__head { display: flex; align-items: center; gap: 8px; }
+.lf-prop__name { font-weight: 600; font-size: 13px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-prop__type { font-family: var(--lf-font-mono); font-size: 10px; color: var(--lf-text-muted); padding: 2px 6px; border-radius: 3px; background: var(--lf-surface-sunken); }
+.lf-prop__expiry { font-size: 11px; color: var(--lf-warn); display: flex; align-items: center; gap: 4px; }
+
+/* ============ Transition cards ============ */
+.lf-tlist { padding: var(--lf-space-4); display: flex; flex-direction: column; gap: var(--lf-space-3); max-height: 70vh; overflow-y: auto; }
+.lf-tcard {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-md);
+  overflow: hidden;
+  transition: box-shadow 120ms, border-color 120ms;
+  flex-shrink: 0;
+}
+.lf-tcard:hover { box-shadow: var(--lf-shadow-2); }
+.lf-tcard.is-focused { border-color: var(--lf-warn); box-shadow: 0 0 0 3px var(--lf-warn-bg); }
+
+.lf-tcard__head { padding: var(--lf-space-3) var(--lf-space-4); background: var(--lf-surface-alt); border-bottom: 1px solid var(--lf-divider); display: flex; flex-direction: column; gap: 8px; }
+.lf-tcard__head-row { display: flex; align-items: center; gap: 8px; }
+.lf-tcard__name { flex: 1; font: inherit; font-family: var(--lf-font-mono); font-size: 14px; font-weight: 700; background: transparent; border: none; padding: 4px 6px; margin-left: -6px; border-radius: 4px; }
+.lf-tcard__name:focus { outline: none; background: var(--lf-surface); box-shadow: 0 0 0 2px var(--lf-primary-light); }
+.lf-tcard__remove { width: 26px; height: 26px; border-radius: 50%; color: var(--lf-text-subtle); font-size: 16px; }
+.lf-tcard__remove:hover { background: var(--lf-error-bg); color: var(--lf-error); }
+
+.lf-mini { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lf-mini__chip { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: var(--lf-radius-pill); background: var(--lf-info-bg); color: var(--lf-primary-dark); white-space: nowrap; }
+.lf-mini__chip--to { background: var(--lf-primary); color: #fff; }
+.lf-mini__expiry { font-size: 12px; color: var(--lf-warn); }
+
+.lf-tcard__body { padding: var(--lf-space-4); display: flex; flex-direction: column; gap: var(--lf-space-3); }
+.lf-tcard__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lf-space-3); }
+
+.lf-tcard__chips {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 5px;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  min-height: 36px;
+  background: var(--lf-surface);
+}
+.lf-tcard__chips .lf-chip { display: inline-flex; align-items: center; gap: 6px; }
+.lf-tcard__chips .lf-chip button { background: transparent; border: none; cursor: pointer; color: inherit; font-weight: 800; padding: 0 0 0 4px; }
+.lf-tcard__chips .lf-input { border: none; padding: 4px 6px; background: transparent; flex: 1; min-width: 80px; }
+.lf-tcard__chips .lf-input:focus { box-shadow: none; background: var(--lf-surface-sunken); }
+
+/* ============ Collapsible sections ============ */
+.lf-csec { border: 1px solid var(--lf-divider); border-radius: var(--lf-radius-sm); overflow: hidden; }
+.lf-csec.is-open { border-color: var(--lf-border); }
+.lf-csec__head {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.lf-csec__head:hover { background: var(--lf-surface-alt); }
+.lf-csec.is-open .lf-csec__head { background: var(--lf-surface-alt); border-bottom: 1px solid var(--lf-divider); }
+.lf-csec__caret { font-size: 10px; color: var(--lf-text-subtle); transform: rotate(-90deg); transition: transform 120ms; }
+.lf-csec.is-open .lf-csec__caret { transform: rotate(0); }
+.lf-csec__title { flex: 1; }
+.lf-csec__summary { font-size: 11px; font-weight: 500; text-transform: none; letter-spacing: normal; color: var(--lf-text-muted); }
+.lf-csec__body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.lf-radio-row { display: flex; gap: 12px; }
+.lf-radio { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.lf-radio input { accent-color: var(--lf-primary); }
+.lf-help { font-size: 11px; color: var(--lf-text-muted); margin: 0; text-wrap: pretty; }
+.lf-help--empty { font-style: italic; text-align: center; padding: 12px; background: var(--lf-surface-sunken); border-radius: var(--lf-radius-sm); }
+
+.lf-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.lf-tcard__triggered { margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--lf-divider); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lf-tcard__triggered-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--lf-text-muted); }
+.lf-tcard__triggered-empty { font-size: 11px; color: var(--lf-text-subtle); font-style: italic; }
+
+/* ============ Modal & dialogs ============ */
+.lf-modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(3, 70, 102, 0.32);
+  backdrop-filter: blur(2px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  animation: fadeIn 120ms ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.lf-confirm, .lf-publish, .lf-archive {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  background: var(--lf-surface);
+  border-radius: var(--lf-radius-md);
+  box-shadow: var(--lf-shadow-3);
+  padding: var(--lf-space-6);
+  display: flex; flex-direction: column; gap: var(--lf-space-4);
+  animation: popIn 160ms ease;
+}
+.lf-publish, .lf-archive { width: 560px; }
+.lf-confirm__title, .lf-publish__title, .lf-archive__title { margin: 0; font-size: 18px; font-weight: 700; }
+.lf-confirm__body { font-size: 14px; color: var(--lf-text-muted); }
+.lf-confirm__actions, .lf-publish__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.lf-publish__warn {
+  background: var(--lf-warn-bg); color: #5e3f00;
+  border-radius: var(--lf-radius-sm);
+  padding: 12px;
+  font-size: 12px; border-left: 3px solid var(--lf-warn);
+}
+.lf-esig {
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 12px;
+  background: var(--lf-surface-alt);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.lf-esig__head { display: flex; align-items: center; gap: 8px; }
+.lf-esig__head strong { display: block; font-size: 13px; }
+.lf-esig__head small { display: block; font-size: 10px; color: var(--lf-text-subtle); letter-spacing: 0.04em; }
+.lf-esig__hint { font-size: 11px; color: var(--lf-text-muted); }
+
+.lf-archive__warn { background: var(--lf-warn-bg); color: #5e3f00; border-radius: var(--lf-radius-sm); padding: 14px; font-size: 13px; border-left: 3px solid var(--lf-warn); }
+.lf-archive__warn p { margin: 0 0 6px; text-wrap: pretty; }
+.lf-archive__warn p:last-child { margin: 0; }
+.lf-archive__warn ul { margin: 4px 0 6px 18px; padding: 0; }
+.lf-archive__warn code { background: var(--lf-surface); padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+.lf-archive__ack { display: flex; gap: 8px; padding: 12px; border: 1px solid var(--lf-border); border-radius: var(--lf-radius-sm); font-size: 13px; cursor: pointer; }
+.lf-archive__ack input { margin-top: 2px; accent-color: var(--lf-primary); }
+.lf-archive__fields { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.lf-archive__fields:disabled { opacity: 0.5; }
+
+/* ============ Diagram modal ============ */
+.lf-diagram {
+  width: min(1200px, 95vw);
+  height: min(840px, 90vh);
+  background: var(--lf-surface);
+  border-radius: var(--lf-radius-md);
+  box-shadow: var(--lf-shadow-3);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  animation: popIn 160ms ease;
+}
+.lf-diagram__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--lf-divider);
+}
+.lf-diagram__title { margin: 0; font-size: 16px; font-weight: 700; }
+.lf-diagram__sub { margin: 2px 0 0; font-size: 12px; color: var(--lf-text-muted); }
+.lf-diagram__tools { display: flex; align-items: center; gap: 8px; }
+.lf-diagram__direction { display: flex; background: var(--lf-surface-sunken); border-radius: var(--lf-radius-pill); padding: 2px; }
+.lf-diagram__dir-btn { border: none; background: transparent; width: 30px; height: 26px; font-size: 14px; border-radius: var(--lf-radius-pill); cursor: pointer; color: var(--lf-text-muted); }
+.lf-diagram__dir-btn.is-active { background: var(--lf-surface); color: var(--lf-text); box-shadow: var(--lf-shadow-1); }
+.lf-diagram__legend {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  padding: 8px 20px;
+  background: var(--lf-surface-alt);
+  font-size: 11px; color: var(--lf-text-muted);
+  border-bottom: 1px solid var(--lf-divider);
+}
+.lf-diagram__legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.lf-diagram__swatch { width: 18px; height: 14px; border-radius: 4px; border: 2px solid var(--lf-primary); }
+.lf-diagram__swatch--initial { background: var(--lf-success-bg); border-color: var(--lf-success); }
+.lf-diagram__swatch--orphan { background: transparent; border: 2px dashed var(--lf-text-subtle); }
+.lf-diagram__swatch--deadend { background: var(--lf-warn-bg); border-color: var(--lf-warn); }
+.lf-diagram__canvas {
+  flex: 1; overflow: auto;
+  background: radial-gradient(circle at 1px 1px, var(--lf-divider) 1px, transparent 1.5px) 0 0 / 24px 24px, var(--lf-surface);
+  display: flex; align-items: center; justify-content: center;
+}
+.lf-diagram__canvas svg { display: block; margin: auto; }
+
+/* ============ Toast ============ */
+.lf-toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--lf-text); color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--lf-radius-pill);
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--lf-shadow-3);
+  z-index: 200;
+  animation: toastIn 200ms ease;
+}
+.lf-toast--success { background: var(--lf-success); }
+.lf-toast--info { background: var(--lf-primary); }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Demo chrome */
+.demo-frame { padding: 24px; background: linear-gradient(180deg, #eef6f9 0%, #f4f4f4 100%); min-height: 100vh; }
+.demo-frame__inner {
+  background: var(--lf-surface);
+  border-radius: var(--lf-radius-md);
+  box-shadow: 0 12px 40px rgba(3, 70, 102, 0.12);
+  overflow: hidden;
+  border: 1px solid var(--lf-border);
+}
+.demo-banner {
+  background: var(--lf-primary-dark); color: #fff;
+  padding: 10px 24px;
+  font-size: 11px;
+  display: flex; justify-content: space-between; align-items: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.demo-banner__title { font-weight: 700; }
+.demo-banner__hint { opacity: 0.7; font-weight: 400; text-transform: none; letter-spacing: normal; }
+
+.lf-warning-icon { width: 18px; height: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="demo-frame">
+  <div class="demo-frame__inner">
+    <div class="demo-banner">
+      <div class="demo-banner__title">QbDVision Platform · Lifecycle Template Editor</div>
+      <div class="demo-banner__hint">Demo of Stories #1B / #1D / #1E — interactive preview</div>
+    </div>
+    <div id="root"></div>
+  </div>
+</div>
+
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useMemo, useRef, Fragment } = React;
+
+// ============================================================================
+// SEED DATA — a CIP vessel lifecycle (clean → use → cleaning → clean expiry)
+// ============================================================================
+const SEED = {
+  id: 'lct_cip_v60',
+  name: 'CIP Vessel Lifecycle',
+  classDisplayName: 'Clean-in-Place Vessel',
+  isActive: true,
+  currentVersionNumber: 4,
+  draftBaseVersionNumber: 4,
+  states: [
+    { state_code: 'available',  display_name: 'Available',  is_initial: true  },
+    { state_code: 'in_use',     display_name: 'In Use',     is_initial: false },
+    { state_code: 'cleaning',   display_name: 'Cleaning',   is_initial: false },
+    { state_code: 'expired',    display_name: 'Cleaning Expired', is_initial: false },
+    { state_code: 'oos',        display_name: 'Out of Service',   is_initial: false },
+  ],
+  properties: [
+    { property_code: 'serial_number', display_name: 'Serial Number', data_type: 'string', is_required: true,  expiry: null },
+    { property_code: 'tag_id',        display_name: 'Tag ID',         data_type: 'string', is_required: true,  expiry: null },
+    { property_code: 'last_cip_run',  display_name: 'Last CIP Run',   data_type: 'datetime', is_required: false, expiry: null },
+    { property_code: 'cleaning_hold_time', display_name: 'Cleaning Hold Time', data_type: 'duration', is_required: false, expiry: { mode: 'expiry-with-transition', triggers_transition: 'clean_expiry' } },
+  ],
+  transitions: [
+    { name: 'start_use',     from_states: ['available'], to_state: 'in_use',    expiry: null, inputs_at_execution: [{ name: 'batch_id', data_type: 'string', required: true }], launches_forms_on_execution: [] },
+    { name: 'finish_use',    from_states: ['in_use'],    to_state: 'cleaning',  expiry: null, inputs_at_execution: [], launches_forms_on_execution: [{ form_template_id: 'ft_cip_record', timing: 'pre_commit', required: true }] },
+    { name: 'finish_clean',  from_states: ['cleaning'],  to_state: 'available', expiry: { enabled: true, duration_source: 'from_property', property_code: 'cleaning_hold_time', expires_to: 'expired' }, inputs_at_execution: [{ name: 'cleaner_lot', data_type: 'string', required: true }], launches_forms_on_execution: [] },
+    { name: 'clean_expiry',  from_states: ['available'], to_state: 'expired',   expiry: null, inputs_at_execution: [], launches_forms_on_execution: [] },
+    { name: 'recover_expired', from_states: ['expired'], to_state: 'cleaning', expiry: null, inputs_at_execution: [], launches_forms_on_execution: [] },
+    { name: 'take_oos',      from_states: ['available', 'in_use', 'cleaning'], to_state: 'oos', expiry: null, inputs_at_execution: [{ name: 'reason', data_type: 'string', required: true }], launches_forms_on_execution: [{ form_template_id: 'ft_oos_report', timing: 'post_commit', required: true }] },
+    { name: 'return_oos',    from_states: ['oos'],       to_state: 'cleaning',  expiry: null, inputs_at_execution: [], launches_forms_on_execution: [] },
+  ],
+};
+const FORM_TEMPLATES = [
+  { id: 'ft_cip_record', name: 'CIP Record (Form 8.2-001)' },
+  { id: 'ft_oos_report', name: 'OOS Equipment Report' },
+];
+
+// ============================================================================
+// VALIDATION — produces warnings + errors on the live payload
+// ============================================================================
+function validate(p) {
+  const warnings = [];
+  if (!p) return { warnings, errorCount: 0, warningCount: 0 };
+  const states = p.states || [], props = p.properties || [], trans = p.transitions || [];
+  const stateMap = new Map(states.map(s => [s.state_code, s]));
+  const transMap = new Map(trans.map(t => [t.name, t]));
+
+  const initials = states.filter(s => s.is_initial);
+  if (states.length > 0 && initials.length === 0) warnings.push({ severity: 'error', code: 'no_initial', message: 'No initial state set. New equipment instances will not have a starting state.', target: { panel: 'states' } });
+  if (initials.length > 1) warnings.push({ severity: 'error', code: 'multi_initial', message: `${initials.length} states are marked initial. Exactly one is allowed.`, target: { panel: 'states' } });
+
+  const incoming = new Map();
+  states.forEach(s => incoming.set(s.state_code, 0));
+  trans.forEach(t => { if (t.to_state && incoming.has(t.to_state)) incoming.set(t.to_state, incoming.get(t.to_state) + 1); });
+  const outgoing = new Map();
+  states.forEach(s => outgoing.set(s.state_code, 0));
+  trans.forEach(t => (t.from_states || []).forEach(c => { if (outgoing.has(c)) outgoing.set(c, outgoing.get(c) + 1); }));
+
+  states.forEach(s => {
+    if (!s.is_initial && incoming.get(s.state_code) === 0) warnings.push({ severity: 'warning', code: 'orphan', message: `State "${s.display_name}" has no incoming transitions and is not initial.`, target: { panel: 'states', target: s.state_code } });
+    if (outgoing.get(s.state_code) === 0) warnings.push({ severity: 'warning', code: 'deadend', message: `State "${s.display_name}" is a dead-end (no outgoing transitions).`, target: { panel: 'states', target: s.state_code } });
+  });
+
+  trans.forEach(t => {
+    (t.from_states || []).forEach(code => {
+      if (!stateMap.has(code)) warnings.push({ severity: 'error', code: 'broken_from', message: `Transition "${t.name}" references unknown from-state "${code}".`, target: { panel: 'transitions', target: t.name } });
+    });
+    if (t.to_state && !stateMap.has(t.to_state)) warnings.push({ severity: 'error', code: 'broken_to', message: `Transition "${t.name}" → unknown state "${t.to_state}".`, target: { panel: 'transitions', target: t.name } });
+    if (!t.to_state) warnings.push({ severity: 'error', code: 'no_to', message: `Transition "${t.name}" has no to-state.`, target: { panel: 'transitions', target: t.name } });
+  });
+
+  props.forEach(pr => {
+    if (pr.expiry?.mode === 'expiry-with-transition' && !transMap.has(pr.expiry.triggers_transition)) {
+      warnings.push({ severity: 'error', code: 'broken_expiry', message: `Property "${pr.display_name}" references unknown transition "${pr.expiry.triggers_transition}".`, target: { panel: 'properties', target: pr.property_code } });
+    }
+  });
+
+  return {
+    warnings,
+    errorCount: warnings.filter(w => w.severity === 'error').length,
+    warningCount: warnings.filter(w => w.severity === 'warning').length,
+  };
+}
+
+// ============================================================================
+// HEADER
+// ============================================================================
+function Header({ template, classDisplay, dirty, errorCount, warningCount, onSave, onPublish, onDiscard, onArchive, onDiagram, onClose }) {
+  const isActive = template.isActive !== false;
+  return (
+    <header className="lf-header">
+      <button className="lf-btn-reset lf-header__back" onClick={onClose} aria-label="Back">←</button>
+      <div className="lf-header__main">
+        <div className="lf-header__crumbs">
+          <span>Equipment Manager</span>
+          <span>Equipment Classes</span>
+          <span>Lifecycle Template</span>
+        </div>
+        <div className="lf-header__title">
+          <h1>{template.name}</h1>
+          <span className="lf-header__class">for <strong>{classDisplay}</strong></span>
+          <span className={`lf-header__pill ${isActive ? 'lf-header__pill--active' : 'lf-header__pill--archived'}`}>{isActive ? 'Active' : 'Archived'}</span>
+          {dirty && <span className="lf-header__pill lf-header__pill--draft">Draft</span>}
+        </div>
+        <div className="lf-header__sub">
+          <span>v{template.currentVersionNumber} published · base v{template.draftBaseVersionNumber}</span>
+          {dirty && <span className="lf-header__dirty">Unsaved changes</span>}
+          {errorCount > 0 && <span style={{ color: 'var(--lf-error)', fontWeight: 600 }}>{errorCount} error{errorCount === 1 ? '' : 's'}</span>}
+          {warningCount > 0 && <span style={{ color: 'var(--lf-warn)', fontWeight: 600 }}>{warningCount} warning{warningCount === 1 ? '' : 's'}</span>}
+        </div>
+      </div>
+      <div className="lf-header__actions">
+        <button className="lf-btn lf-btn--ghost" onClick={onDiagram}>⌘ Diagram</button>
+        <button className="lf-btn lf-btn--danger-ghost" onClick={onArchive} disabled={dirty}>{isActive ? 'Archive…' : 'Reactivate…'}</button>
+        <button className="lf-btn lf-btn--ghost" onClick={onDiscard} disabled={!dirty}>Discard</button>
+        <button className="lf-btn lf-btn--secondary" onClick={onSave} disabled={!dirty}>Save draft</button>
+        <button className="lf-btn lf-btn--primary" onClick={onPublish}>Publish…</button>
+      </div>
+    </header>
+  );
+}
+
+// ============================================================================
+// VALIDATION BANNER
+// ============================================================================
+function ValidationBanner({ warnings, onJump }) {
+  const [open, setOpen] = useState(true);
+  if (!warnings.length) return null;
+  const hasErr = warnings.some(w => w.severity === 'error');
+  return (
+    <div className={`lf-vbanner ${hasErr ? 'lf-vbanner--errors' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="lf-vbanner__head" onClick={() => setOpen(!open)}>
+        <span className="lf-vbanner__icon">{hasErr ? '⛔' : '⚠️'}</span>
+        <span className="lf-vbanner__title">{warnings.length} issue{warnings.length === 1 ? '' : 's'} detected — server will re-validate at publish</span>
+        <span className="lf-vbanner__caret">▼</span>
+      </div>
+      {open && (
+        <ul className="lf-vbanner__list">
+          {warnings.map((w, i) => (
+            <li key={i}>
+              <button onClick={() => onJump(w.target)}>
+                <span className={`lf-vbanner__sev lf-vbanner__sev--${w.severity === 'error' ? 'error' : 'warn'}`}>{w.severity}</span>
+                <span>{w.message}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
+// STATES PANEL
+// ============================================================================
+const CODE_REGEX = /^[a-z][a-z0-9_]*$/;
+function StatesPanel({ states, transitions, onChange, focus }) {
+  const [draft, setDraft] = useState('');
+  const [err, setErr] = useState('');
+  const incoming = useMemo(() => {
+    const m = {};
+    states.forEach(s => m[s.state_code] = 0);
+    transitions.forEach(t => { if (t.to_state && m[t.to_state] != null) m[t.to_state]++; });
+    return m;
+  }, [states, transitions]);
+  const outgoing = useMemo(() => {
+    const m = {};
+    states.forEach(s => m[s.state_code] = 0);
+    transitions.forEach(t => (t.from_states || []).forEach(c => { if (m[c] != null) m[c]++; }));
+    return m;
+  }, [states, transitions]);
+
+  const add = () => {
+    const code = draft.trim();
+    if (!CODE_REGEX.test(code)) return setErr('Use snake_case starting with a letter.');
+    if (states.some(s => s.state_code === code)) return setErr('State code already exists.');
+    setErr('');
+    onChange([...states, { state_code: code, display_name: code.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), is_initial: states.length === 0 }]);
+    setDraft('');
+  };
+  const setInitial = (code) => onChange(states.map(s => ({ ...s, is_initial: s.state_code === code })));
+  const rename = (code, name) => onChange(states.map(s => s.state_code === code ? { ...s, display_name: name } : s));
+  const remove = (code) => onChange(states.filter(s => s.state_code !== code));
+
+  return (
+    <section className="lf-panel">
+      <div className="lf-panel__head">
+        <div>
+          <h2 className="lf-panel__title">States</h2>
+          <p className="lf-panel__sub">Define the lifecycle stages. Pick one as the initial state for new instances.</p>
+        </div>
+        <span className="lf-panel__count">{states.length}</span>
+      </div>
+      <div>
+        {states.map(s => (
+          <div key={s.state_code} className={`lf-state-row ${s.is_initial ? 'is-initial' : ''} ${focus === s.state_code ? 'is-focused' : ''}`} data-state-code={s.state_code}>
+            <div className="lf-state-row__radio">
+              <input type="radio" name="initial" checked={s.is_initial} onChange={() => setInitial(s.state_code)} title="Initial state" />
+            </div>
+            <div className="lf-state-row__main">
+              <input className="lf-input" style={{ border: 'none', padding: '2px 4px', fontWeight: 600, fontSize: 13 }} value={s.display_name} onChange={(e) => rename(s.state_code, e.target.value)} />
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <span className="lf-state-row__code">{s.state_code}</span>
+                <span style={{ fontSize: 10, color: 'var(--lf-text-subtle)' }}>{incoming[s.state_code]} in · {outgoing[s.state_code]} out</span>
+                {s.is_initial && <span className="lf-state-row__badge">Initial</span>}
+              </div>
+            </div>
+            <button className="lf-btn-reset lf-state-row__remove" onClick={() => remove(s.state_code)} aria-label="Remove">×</button>
+          </div>
+        ))}
+      </div>
+      <div className="lf-add-row">
+        <input className="lf-input" placeholder="state_code (snake_case)" value={draft} onChange={(e) => { setDraft(e.target.value); setErr(''); }} onKeyDown={(e) => e.key === 'Enter' && add()} />
+        <button className="lf-btn lf-btn--secondary" onClick={add}>+ Add state</button>
+      </div>
+      {err && <div className="lf-add-row__error">{err}</div>}
+    </section>
+  );
+}
+
+// ============================================================================
+// PROPERTIES PANEL (compact for the demo)
+// ============================================================================
+function PropertiesPanel({ properties, onChange, focus }) {
+  return (
+    <section className="lf-panel">
+      <div className="lf-panel__head">
+        <div>
+          <h2 className="lf-panel__title">Equipment Properties</h2>
+          <p className="lf-panel__sub">Stored fields on every instance of this equipment class.</p>
+        </div>
+        <span className="lf-panel__count">{properties.length}</span>
+      </div>
+      <div>
+        {properties.map(p => (
+          <div key={p.property_code} className="lf-prop" data-property-code={p.property_code} style={focus === p.property_code ? { background: 'var(--lf-warn-bg)' } : null}>
+            <div className="lf-prop__head">
+              <span className="lf-prop__name">{p.display_name}</span>
+              <span className="lf-prop__type">{p.data_type}</span>
+              {p.is_required && <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--lf-error)' }}>REQUIRED</span>}
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--lf-text-subtle)', fontFamily: 'var(--lf-font-mono)' }}>{p.property_code}</div>
+            {p.expiry?.mode === 'expiry-with-transition' && (
+              <div className="lf-prop__expiry">⏱ Triggers transition <code>{p.expiry.triggers_transition}</code> on expiry</div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="lf-add-row">
+        <button className="lf-btn lf-btn--secondary" style={{ width: '100%' }} onClick={() => alert('Demo: would open property edit modal.')}>+ Add property</button>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// TRANSITION CARDS
+// ============================================================================
+function MiniDiagram({ from, to, statesByCode, expiry }) {
+  const lbl = (c) => statesByCode[c]?.display_name || c || '?';
+  return (
+    <div className="lf-mini">
+      {(from || []).slice(0, 3).map(c => <span key={c} className="lf-mini__chip">{lbl(c)}</span>)}
+      {(from || []).length > 3 && <span style={{ fontSize: 10, color: 'var(--lf-text-muted)' }}>+{from.length - 3}</span>}
+      <svg width="40" height="14" viewBox="0 0 40 14"><line x1="2" y1="7" x2="32" y2="7" stroke="#008aad" strokeWidth="1.5" /><polygon points="32,2 38,7 32,12" fill="#008aad" /></svg>
+      <span className="lf-mini__chip lf-mini__chip--to">{to ? lbl(to) : '(none)'}</span>
+      {expiry?.enabled && <span className="lf-mini__expiry" title="Has expiry">⏱</span>}
+    </div>
+  );
+}
+
+function TransitionCard({ t, states, statesByCode, properties, formTemplates, onChange, onRemove, focused }) {
+  const [open, setOpen] = useState(null); // 'expiry' | 'inputs' | 'forms'
+  const [fromInput, setFromInput] = useState('');
+  const update = (patch) => onChange({ ...t, ...patch });
+  const expiry = t.expiry || { enabled: false };
+  const durProps = properties.filter(p => p.data_type === 'duration');
+
+  const removeFrom = (c) => update({ from_states: (t.from_states || []).filter(x => x !== c) });
+  const addFrom = (c) => { if (!c || (t.from_states || []).includes(c)) return; update({ from_states: [...(t.from_states || []), c] }); };
+
+  return (
+    <article className={`lf-tcard ${focused ? 'is-focused' : ''}`} data-transition-name={t.name}>
+      <header className="lf-tcard__head">
+        <div className="lf-tcard__head-row">
+          <input className="lf-tcard__name" value={t.name} onChange={(e) => update({ name: e.target.value })} />
+          <button className="lf-btn-reset lf-tcard__remove" onClick={onRemove}>×</button>
+        </div>
+        <MiniDiagram from={t.from_states} to={t.to_state} statesByCode={statesByCode} expiry={t.expiry} />
+        {expiry.enabled && (
+          <div style={{ fontSize: 11, color: 'var(--lf-warn)', fontWeight: 600 }}>
+            ⏱ Expires {expiry.duration_source === 'fixed' ? `after ${expiry.duration_minutes}m` : `per ${expiry.property_code}`} → {statesByCode[expiry.expires_to]?.display_name || expiry.expires_to}
+          </div>
+        )}
+      </header>
+      <div className="lf-tcard__body">
+        <div className="lf-tcard__row">
+          <div className="lf-label">From states
+            <div className="lf-tcard__chips">
+              {(t.from_states || []).map(c => (
+                <span key={c} className="lf-chip">{statesByCode[c]?.display_name || c}<button onClick={() => removeFrom(c)}>×</button></span>
+              ))}
+              <input className="lf-input" placeholder="add state…" value={fromInput} onChange={(e) => setFromInput(e.target.value)} onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  const match = states.find(s => s.state_code.includes(fromInput.toLowerCase()) || (s.display_name || '').toLowerCase().includes(fromInput.toLowerCase()));
+                  if (match && !(t.from_states || []).includes(match.state_code)) { addFrom(match.state_code); setFromInput(''); }
+                }
+              }} />
+            </div>
+          </div>
+          <label className="lf-label">To state
+            <select className="lf-select" value={t.to_state || ''} onChange={(e) => update({ to_state: e.target.value || null })}>
+              <option value="">— select —</option>
+              {states.map(s => <option key={s.state_code} value={s.state_code}>{s.display_name}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <Collapsible title="Expiry" summary={expiry.enabled ? 'Enabled' : 'Off'} isOpen={open === 'expiry'} onToggle={() => setOpen(open === 'expiry' ? null : 'expiry')}>
+          <label className="lf-checkbox">
+            <input type="checkbox" checked={!!expiry.enabled} onChange={(e) => update({ expiry: { ...expiry, enabled: e.target.checked, duration_source: expiry.duration_source || 'fixed' } })} />
+            <span>Equipment auto-transitions out of the to-state after a duration</span>
+          </label>
+          {expiry.enabled && (
+            <Fragment>
+              <div className="lf-radio-row">
+                {['fixed', 'from_property'].map(src => (
+                  <label key={src} className="lf-radio">
+                    <input type="radio" name={`exp-${t.name}`} checked={expiry.duration_source === src} onChange={() => update({ expiry: { ...expiry, duration_source: src } })} />
+                    <span>{src === 'fixed' ? 'Fixed duration' : 'From property'}</span>
+                  </label>
+                ))}
+              </div>
+              <div className="lf-form-row">
+                {expiry.duration_source === 'fixed' ? (
+                  <label className="lf-label">Minutes
+                    <input className="lf-input" type="number" min={1} value={expiry.duration_minutes ?? ''} onChange={(e) => update({ expiry: { ...expiry, duration_minutes: parseInt(e.target.value, 10) || null } })} />
+                  </label>
+                ) : (
+                  <label className="lf-label">Source property
+                    <select className="lf-select" value={expiry.property_code || ''} onChange={(e) => update({ expiry: { ...expiry, property_code: e.target.value } })}>
+                      <option value="">— select —</option>
+                      {durProps.map(p => <option key={p.property_code} value={p.property_code}>{p.display_name}</option>)}
+                    </select>
+                  </label>
+                )}
+                <label className="lf-label">Expires to
+                  <select className="lf-select" value={expiry.expires_to || ''} onChange={(e) => update({ expiry: { ...expiry, expires_to: e.target.value } })}>
+                    <option value="">— select —</option>
+                    {states.map(s => <option key={s.state_code} value={s.state_code}>{s.display_name}</option>)}
+                  </select>
+                </label>
+              </div>
+            </Fragment>
+          )}
+        </Collapsible>
+
+        <Collapsible title="Inputs at execution" summary={`${(t.inputs_at_execution || []).length} input${(t.inputs_at_execution || []).length === 1 ? '' : 's'}`} isOpen={open === 'inputs'} onToggle={() => setOpen(open === 'inputs' ? null : 'inputs')}>
+          <p className="lf-help">Runtime-only values entered at the moment of execution (e.g. a lot number). NOT stored as equipment properties.</p>
+          {(t.inputs_at_execution || []).map((inp, idx) => (
+            <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr auto 24px', gap: 6, alignItems: 'center' }}>
+              <input className="lf-input" value={inp.name} onChange={(e) => update({ inputs_at_execution: t.inputs_at_execution.map((x, i) => i === idx ? { ...x, name: e.target.value } : x) })} />
+              <select className="lf-select" value={inp.data_type} onChange={(e) => update({ inputs_at_execution: t.inputs_at_execution.map((x, i) => i === idx ? { ...x, data_type: e.target.value } : x) })}>
+                {['string', 'integer', 'duration', 'date', 'datetime', 'enum_single'].map(dt => <option key={dt}>{dt}</option>)}
+              </select>
+              <label className="lf-checkbox"><input type="checkbox" checked={inp.required} onChange={(e) => update({ inputs_at_execution: t.inputs_at_execution.map((x, i) => i === idx ? { ...x, required: e.target.checked } : x) })} /><span>Required</span></label>
+              <button className="lf-btn-reset" style={{ color: 'var(--lf-text-subtle)' }} onClick={() => update({ inputs_at_execution: t.inputs_at_execution.filter((_, i) => i !== idx) })}>×</button>
+            </div>
+          ))}
+          <button className="lf-btn lf-btn--ghost lf-btn--sm" style={{ alignSelf: 'flex-start' }} onClick={() => update({ inputs_at_execution: [...(t.inputs_at_execution || []), { name: '', data_type: 'string', required: false }] })}>+ Add input</button>
+        </Collapsible>
+
+        <Collapsible title="Forms launched on execution" summary={`${(t.launches_forms_on_execution || []).length} form${(t.launches_forms_on_execution || []).length === 1 ? '' : 's'}`} isOpen={open === 'forms'} onToggle={() => setOpen(open === 'forms' ? null : 'forms')}>
+          {(t.launches_forms_on_execution || []).length === 0 ? (
+            <p className="lf-help lf-help--empty">No forms launched on execution.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {t.launches_forms_on_execution.map((f, idx) => (
+                <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1.5fr auto auto 24px', gap: 6, alignItems: 'center' }}>
+                  <select className="lf-select" value={f.form_template_id} onChange={(e) => update({ launches_forms_on_execution: t.launches_forms_on_execution.map((x, i) => i === idx ? { ...x, form_template_id: e.target.value } : x) })}>
+                    {formTemplates.map(ft => <option key={ft.id} value={ft.id}>{ft.name}</option>)}
+                  </select>
+                  <div className="lf-radio-row" style={{ gap: 6 }}>
+                    {['pre_commit', 'post_commit'].map(tm => (
+                      <label key={tm} className="lf-radio"><input type="radio" name={`form-${t.name}-${idx}`} checked={f.timing === tm} onChange={() => update({ launches_forms_on_execution: t.launches_forms_on_execution.map((x, i) => i === idx ? { ...x, timing: tm } : x) })} /><span>{tm}</span></label>
+                    ))}
+                  </div>
+                  <label className="lf-checkbox"><input type="checkbox" checked={f.required} onChange={(e) => update({ launches_forms_on_execution: t.launches_forms_on_execution.map((x, i) => i === idx ? { ...x, required: e.target.checked } : x) })} /><span>Req</span></label>
+                  <button className="lf-btn-reset" style={{ color: 'var(--lf-text-subtle)' }} onClick={() => update({ launches_forms_on_execution: t.launches_forms_on_execution.filter((_, i) => i !== idx) })}>×</button>
+                </div>
+              ))}
+            </div>
+          )}
+          <p className="lf-help" style={{ marginTop: 4 }}><em>pre_commit:</em> form must complete before state changes. <em>post_commit:</em> state changes immediately; form is launched as a follow-up requirement.</p>
+          <button className="lf-btn lf-btn--ghost lf-btn--sm" style={{ alignSelf: 'flex-start' }} onClick={() => update({ launches_forms_on_execution: [...(t.launches_forms_on_execution || []), { form_template_id: formTemplates[0].id, timing: 'pre_commit', required: false }] })}>+ Add form launch</button>
+        </Collapsible>
+
+        <div className="lf-tcard__triggered">
+          <span className="lf-tcard__triggered-label">Triggered by properties:</span>
+          {properties.filter(p => p.expiry?.mode === 'expiry-with-transition' && p.expiry.triggers_transition === t.name).map(p => (
+            <span key={p.property_code} className="lf-chip" style={{ background: 'var(--lf-warn-bg)', color: 'var(--lf-warn)' }}>⏱ {p.display_name}</span>
+          ))}
+          {!properties.some(p => p.expiry?.triggers_transition === t.name) && <span className="lf-tcard__triggered-empty">none</span>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Collapsible({ title, summary, isOpen, onToggle, children }) {
+  return (
+    <section className={`lf-csec ${isOpen ? 'is-open' : ''}`}>
+      <button className="lf-csec__head lf-btn-reset" onClick={onToggle} aria-expanded={isOpen}>
+        <span className="lf-csec__caret">▾</span>
+        <span className="lf-csec__title">{title}</span>
+        <span className="lf-csec__summary">{summary}</span>
+      </button>
+      {isOpen && <div className="lf-csec__body">{children}</div>}
+    </section>
+  );
+}
+
+function TransitionsPanel({ transitions, states, properties, formTemplates, onChange, focus }) {
+  const statesByCode = useMemo(() => Object.fromEntries(states.map(s => [s.state_code, s])), [states]);
+  return (
+    <section className="lf-panel">
+      <div className="lf-panel__head">
+        <div>
+          <h2 className="lf-panel__title">Transitions</h2>
+          <p className="lf-panel__sub">How equipment moves between states. Configure expiry, runtime inputs, or launched forms per transition.</p>
+        </div>
+        <span className="lf-panel__count">{transitions.length}</span>
+      </div>
+      <div className="lf-tlist">
+        {transitions.map((t, i) => (
+          <TransitionCard
+            key={t.name}
+            t={t}
+            states={states}
+            statesByCode={statesByCode}
+            properties={properties}
+            formTemplates={formTemplates}
+            onChange={(next) => onChange(transitions.map((x, idx) => idx === i ? next : x))}
+            onRemove={() => onChange(transitions.filter((_, idx) => idx !== i))}
+            focused={focus === t.name}
+          />
+        ))}
+      </div>
+      <div className="lf-add-row">
+        <button className="lf-btn lf-btn--secondary" style={{ width: '100%' }} onClick={() => {
+          let n = 1;
+          while (transitions.some(t => t.name === `new_transition_${n}`)) n++;
+          onChange([...transitions, { name: `new_transition_${n}`, from_states: [], to_state: null, expiry: null, inputs_at_execution: [], launches_forms_on_execution: [] }]);
+        }}>+ Add transition</button>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// STATE DIAGRAM
+// ============================================================================
+function useDiagramLayout(payload, rankdir) {
+  return useMemo(() => {
+    if (!payload || !window.dagre) return { nodes: [], edges: [], width: 600, height: 400 };
+    const states = payload.states || [], trans = payload.transitions || [];
+    const stateSet = new Set(states.map(s => s.state_code));
+    const incoming = new Map(states.map(s => [s.state_code, 0]));
+    const outgoing = new Map(states.map(s => [s.state_code, 0]));
+    trans.forEach(t => { if (stateSet.has(t.to_state)) incoming.set(t.to_state, (incoming.get(t.to_state) || 0) + 1); (t.from_states || []).forEach(c => stateSet.has(c) && outgoing.set(c, (outgoing.get(c) || 0) + 1)); });
+
+    const g = new dagre.graphlib.Graph({ multigraph: true }).setGraph({ rankdir, nodesep: 50, edgesep: 30, ranksep: 80, marginx: 40, marginy: 40 }).setDefaultEdgeLabel(() => ({}));
+    states.forEach(s => g.setNode(s.state_code, { label: s.display_name, width: Math.max(110, s.display_name.length * 8 + 30), height: 50 }));
+    let edgeIdx = 0;
+    const edges = [];
+    trans.forEach(t => {
+      (t.from_states || []).forEach(c => {
+        if (!stateSet.has(c) || !stateSet.has(t.to_state)) { edges.push({ id: `b${edgeIdx++}`, broken: true, label: t.name }); return; }
+        const id = `e${edgeIdx++}`;
+        g.setEdge(c, t.to_state, { label: t.name }, id);
+        edges.push({ id, from: c, to: t.to_state, label: t.name, dashed: false });
+      });
+      if (t.expiry?.enabled && t.expiry.expires_to && stateSet.has(t.expiry.expires_to) && stateSet.has(t.to_state)) {
+        const id = `e${edgeIdx++}`;
+        g.setEdge(t.to_state, t.expiry.expires_to, { label: `${t.name} expiry` }, id);
+        edges.push({ id, from: t.to_state, to: t.expiry.expires_to, label: `${t.name} expiry`, dashed: true });
+      }
+    });
+    dagre.layout(g);
+    const nodes = states.map(s => {
+      const n = g.node(s.state_code);
+      return n ? {
+        id: s.state_code,
+        label: s.display_name,
+        x: n.x - n.width / 2, y: n.y - n.height / 2, width: n.width, height: n.height,
+        isInitial: s.is_initial,
+        isOrphan: !s.is_initial && incoming.get(s.state_code) === 0,
+        isDeadEnd: outgoing.get(s.state_code) === 0,
+      } : null;
+    }).filter(Boolean);
+    edges.forEach(e => { if (!e.broken) { const ge = g.edge({ v: e.from, w: e.to, name: e.id }); if (ge) e.points = ge.points; } });
+    return { nodes, edges, width: g.graph().width || 800, height: g.graph().height || 500 };
+  }, [payload, rankdir]);
+}
+
+function StateDiagramModal({ open, payload, onClose }) {
+  const [rankdir, setRankdir] = useState('LR');
+  const layout = useDiagramLayout(payload, rankdir);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="lf-modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="lf-diagram" role="dialog">
+        <header className="lf-diagram__head">
+          <div>
+            <h3 className="lf-diagram__title">State diagram</h3>
+            <p className="lf-diagram__sub">Read-only visualization. Dashed arrows indicate expiry transitions.</p>
+          </div>
+          <div className="lf-diagram__tools">
+            <div className="lf-diagram__direction">
+              <button className={`lf-diagram__dir-btn ${rankdir === 'LR' ? 'is-active' : ''}`} onClick={() => setRankdir('LR')} title="Left to right">→</button>
+              <button className={`lf-diagram__dir-btn ${rankdir === 'TB' ? 'is-active' : ''}`} onClick={() => setRankdir('TB')} title="Top to bottom">↓</button>
+            </div>
+            <button className="lf-btn lf-btn--ghost lf-btn--sm" onClick={onClose}>Close</button>
+          </div>
+        </header>
+        <div className="lf-diagram__legend">
+          <span className="lf-diagram__legend-item"><span className="lf-diagram__swatch lf-diagram__swatch--initial" /> Initial state</span>
+          <span className="lf-diagram__legend-item"><svg width="36" height="12"><line x1="2" y1="6" x2="34" y2="6" stroke="#008aad" strokeWidth="2" /></svg> Transition</span>
+          <span className="lf-diagram__legend-item"><svg width="36" height="12"><line x1="2" y1="6" x2="34" y2="6" stroke="#b57a00" strokeWidth="2" strokeDasharray="4 4" /></svg> Expiry</span>
+          <span className="lf-diagram__legend-item"><span className="lf-diagram__swatch lf-diagram__swatch--orphan" /> Orphan</span>
+          <span className="lf-diagram__legend-item"><span className="lf-diagram__swatch lf-diagram__swatch--deadend" /> Dead-end</span>
+        </div>
+        <div className="lf-diagram__canvas">
+          <svg width={layout.width} height={layout.height} xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#008aad" /></marker>
+              <marker id="arr-exp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b57a00" /></marker>
+            </defs>
+            {layout.edges.filter(e => !e.broken && e.points).map(e => {
+              const d = e.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+              const mid = e.points[Math.floor((e.points.length - 1) / 2)];
+              const w = e.label.length * 6 + 14;
+              return (
+                <g key={e.id}>
+                  <path d={d} fill="none" stroke={e.dashed ? '#b57a00' : '#008aad'} strokeWidth="1.5" strokeDasharray={e.dashed ? '5 4' : 'none'} markerEnd={e.dashed ? 'url(#arr-exp)' : 'url(#arr)'} />
+                  <rect x={mid.x - w / 2} y={mid.y - 9} width={w} height={16} rx={8} fill="#ffffff" stroke={e.dashed ? '#fff5d6' : '#d4f1f8'} />
+                  <text x={mid.x} y={mid.y + 3} fontSize="10" fontFamily="JetBrains Mono, monospace" textAnchor="middle" fill={e.dashed ? '#b57a00' : '#034666'}>{e.label}</text>
+                </g>
+              );
+            })}
+            {layout.nodes.map(n => (
+              <g key={n.id}>
+                {n.isInitial && (
+                  <Fragment>
+                    <line x1={n.x - 22} y1={n.y + n.height / 2} x2={n.x - 4} y2={n.y + n.height / 2} stroke="#16a34a" strokeWidth="2" markerEnd="url(#arr)" />
+                    <text x={n.x - 24} y={n.y + n.height / 2 + 4} textAnchor="end" fontSize="9" fontWeight="700" fill="#16a34a">START</text>
+                  </Fragment>
+                )}
+                <rect x={n.x} y={n.y} width={n.width} height={n.height} rx={12} fill={n.isInitial ? '#dcfce7' : n.isOrphan ? 'transparent' : '#ffffff'} stroke={n.isInitial ? '#16a34a' : n.isOrphan ? '#9e9e9e' : '#008aad'} strokeWidth={n.isInitial ? 2.5 : 1.5} strokeDasharray={n.isOrphan ? '5 4' : 'none'} />
+                <text x={n.x + n.width / 2} y={n.y + n.height / 2 + 5} textAnchor="middle" fontSize="13" fontWeight="600" fill={n.isInitial ? '#16a34a' : '#2d2d2d'}>{n.label}</text>
+                {n.isDeadEnd && (
+                  <g>
+                    <circle cx={n.x + n.width - 8} cy={n.y + 8} r={8} fill="#fff5d6" stroke="#b57a00" />
+                    <text x={n.x + n.width - 8} y={n.y + 11} textAnchor="middle" fontSize="10" fontWeight="800" fill="#b57a00">!</text>
+                  </g>
+                )}
+              </g>
+            ))}
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// PUBLISH / ARCHIVE / CONFIRM
+// ============================================================================
+function PublishDialog({ open, errorCount, onCancel, onPublish }) {
+  const [reason, setReason] = useState('');
+  const [pw, setPw] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  useEffect(() => { if (open) { setReason(''); setPw(''); setSubmitting(false); } }, [open]);
+  if (!open) return null;
+  return (
+    <div className="lf-modal-backdrop" onClick={(e) => !submitting && e.target === e.currentTarget && onCancel()}>
+      <div className="lf-publish">
+        <h3 className="lf-publish__title">Publish lifecycle template</h3>
+        <p style={{ margin: 0, color: 'var(--lf-text-muted)', fontSize: 13 }}>Publishing creates an immutable, audited version. Provide a reason for change and complete the e-signature to continue.</p>
+        {errorCount > 0 && <div className="lf-publish__warn"><strong>{errorCount} validation issue{errorCount === 1 ? '' : 's'} will likely be rejected by the server.</strong> Review the warnings banner before publishing.</div>}
+        <label className="lf-label">Reason for change <span style={{ color: 'var(--lf-error)' }}>*</span>
+          <textarea className="lf-textarea" rows={3} placeholder="e.g. Added Cleaning state and clean-expiry transition for Q3 procedure update." value={reason} onChange={(e) => setReason(e.target.value)} autoFocus />
+        </label>
+        <div className="lf-esig">
+          <div className="lf-esig__head">
+            <span style={{ fontSize: 18 }}>🔒</span>
+            <span><strong>E-signature</strong><small>21 CFR Part 11 §11.50, §11.70</small></span>
+          </div>
+          <input className="lf-input" type="password" placeholder="Re-enter your password" value={pw} onChange={(e) => setPw(e.target.value)} />
+          <small className="lf-esig__hint">Your identity will be re-verified before the action is recorded.</small>
+        </div>
+        <div className="lf-publish__actions">
+          <button className="lf-btn lf-btn--ghost" onClick={onCancel} disabled={submitting}>Cancel</button>
+          <button className="lf-btn lf-btn--primary" disabled={submitting || !reason.trim() || pw.length < 4} onClick={async () => { setSubmitting(true); await new Promise(r => setTimeout(r, 600)); onPublish({ reasonForChange: reason }); }}>{submitting ? 'Publishing…' : 'Publish'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ArchiveDialog({ open, mode, classDisplay, version, onCancel, onSubmit }) {
+  const [ack, setAck] = useState(false);
+  const [reason, setReason] = useState('');
+  const [pw, setPw] = useState('');
+  useEffect(() => { if (open) { setAck(mode === 'reactivate'); setReason(''); setPw(''); } }, [open, mode]);
+  if (!open) return null;
+  const isArchive = mode === 'archive';
+  return (
+    <div className="lf-modal-backdrop" onClick={(e) => e.target === e.currentTarget && onCancel()}>
+      <div className="lf-archive">
+        <h3 className="lf-archive__title">{isArchive ? 'Archive lifecycle template' : 'Reactivate lifecycle template'}</h3>
+        {isArchive ? (
+          <Fragment>
+            <div className="lf-archive__warn">
+              <p>Archiving this template <strong>prevents NEW instances</strong> of <code>{classDisplay}</code> from being created with a lifecycle.</p>
+              <p>Existing instances continue to operate under <strong>v{version}</strong> — their states, transitions, and property values are preserved and remain functional.</p>
+              <p>Archival does NOT:</p>
+              <ul>
+                <li>delete the template,</li>
+                <li>transition existing instances out of their current states,</li>
+                <li>or remove property values.</li>
+              </ul>
+              <p>To stop existing instances from operating, take them out of service individually.</p>
+            </div>
+            <label className="lf-archive__ack"><input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /><span>I understand archival does not affect existing equipment instances.</span></label>
+          </Fragment>
+        ) : (
+          <p style={{ margin: 0, color: 'var(--lf-text-muted)', fontSize: 14 }}>Reactivating restores the template's availability so new instances of <code>{classDisplay}</code> can be created again. Existing instances are not affected.</p>
+        )}
+        <fieldset className="lf-archive__fields" disabled={!ack}>
+          <label className="lf-label">Reason for change <span style={{ color: 'var(--lf-error)' }}>*</span>
+            <textarea className="lf-textarea" rows={3} placeholder={isArchive ? 'e.g. Equipment class is being retired Q3 2026.' : 'e.g. Re-introducing class for new line.'} value={reason} onChange={(e) => setReason(e.target.value)} />
+          </label>
+          <div className="lf-esig">
+            <div className="lf-esig__head"><span style={{ fontSize: 18 }}>🔒</span><span><strong>E-signature</strong><small>21 CFR Part 11 §11.50, §11.70</small></span></div>
+            <input className="lf-input" type="password" placeholder="Re-enter your password" value={pw} onChange={(e) => setPw(e.target.value)} />
+          </div>
+        </fieldset>
+        <div className="lf-publish__actions">
+          <button className="lf-btn lf-btn--ghost" onClick={onCancel}>Cancel</button>
+          <button className={`lf-btn ${isArchive ? 'lf-btn--danger-ghost' : 'lf-btn--primary'}`} disabled={!ack || !reason.trim() || pw.length < 4} onClick={onSubmit}>{isArchive ? 'Archive template' : 'Reactivate template'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel = 'Cancel', tone = 'default', onConfirm, onCancel }) {
+  if (!open) return null;
+  return (
+    <div className="lf-modal-backdrop" onClick={(e) => e.target === e.currentTarget && onCancel()}>
+      <div className="lf-confirm">
+        <h3 className="lf-confirm__title">{title}</h3>
+        <div className="lf-confirm__body">{body}</div>
+        <div className="lf-confirm__actions">
+          <button className="lf-btn lf-btn--ghost" onClick={onCancel}>{cancelLabel}</button>
+          <button className={`lf-btn ${tone === 'danger' ? 'lf-btn--danger-ghost' : 'lf-btn--primary'}`} onClick={onConfirm}>{confirmLabel}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// APP
+// ============================================================================
+function App() {
+  const [template, setTemplate] = useState({ id: SEED.id, name: SEED.name, isActive: SEED.isActive, currentVersionNumber: SEED.currentVersionNumber, draftBaseVersionNumber: SEED.draftBaseVersionNumber });
+  const [payload, setPayload] = useState({ states: SEED.states, properties: SEED.properties, transitions: SEED.transitions });
+  const [savedSnapshot, setSavedSnapshot] = useState(payload);
+  const dirty = JSON.stringify(payload) !== JSON.stringify(savedSnapshot);
+  const validation = useMemo(() => validate(payload), [payload]);
+
+  const [publishOpen, setPublishOpen] = useState(false);
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [discardOpen, setDiscardOpen] = useState(false);
+  const [diagramOpen, setDiagramOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [focus, setFocus] = useState({ panel: null, target: null });
+
+  const pushToast = (msg, tone = 'info') => { setToast({ msg, tone, id: Date.now() }); setTimeout(() => setToast(null), 3000); };
+
+  const onJump = (target) => {
+    setFocus(target);
+    const sel = target.panel === 'states' ? `[data-state-code="${target.target}"]` : target.panel === 'properties' ? `[data-property-code="${target.target}"]` : target.panel === 'transitions' ? `[data-transition-name="${target.target}"]` : null;
+    const el = sel && document.querySelector(sel);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => setFocus({ panel: null, target: null }), 2400);
+  };
+
+  const onSave = () => { setSavedSnapshot(payload); pushToast('Draft saved.', 'success'); };
+  const onDiscardConfirm = () => { setPayload(savedSnapshot); setDiscardOpen(false); pushToast('Draft discarded.', 'info'); };
+  const onPublish = ({ reasonForChange }) => {
+    setSavedSnapshot(payload);
+    setTemplate(t => ({ ...t, currentVersionNumber: t.currentVersionNumber + 1, draftBaseVersionNumber: t.currentVersionNumber + 1 }));
+    setPublishOpen(false);
+    pushToast(`Published v${template.currentVersionNumber + 1}.`, 'success');
+  };
+  const onArchiveSubmit = () => {
+    setTemplate(t => ({ ...t, isActive: !t.isActive }));
+    setArchiveOpen(false);
+    pushToast(template.isActive ? 'Template archived.' : 'Template reactivated.', template.isActive ? 'info' : 'success');
+  };
+
+  return (
+    <div className="lf-root">
+      <Header
+        template={template}
+        classDisplay={SEED.classDisplayName}
+        dirty={dirty}
+        errorCount={validation.errorCount}
+        warningCount={validation.warningCount}
+        onSave={onSave}
+        onPublish={() => setPublishOpen(true)}
+        onDiscard={() => setDiscardOpen(true)}
+        onArchive={() => setArchiveOpen(true)}
+        onDiagram={() => setDiagramOpen(true)}
+        onClose={() => alert('Demo: would navigate back to equipment classes list.')}
+      />
+      <ValidationBanner warnings={validation.warnings} onJump={onJump} />
+      <main className="lf-grid">
+        <StatesPanel
+          states={payload.states}
+          transitions={payload.transitions}
+          onChange={(states) => setPayload(p => ({ ...p, states }))}
+          focus={focus.panel === 'states' ? focus.target : null}
+        />
+        <PropertiesPanel
+          properties={payload.properties}
+          onChange={(properties) => setPayload(p => ({ ...p, properties }))}
+          focus={focus.panel === 'properties' ? focus.target : null}
+        />
+        <TransitionsPanel
+          transitions={payload.transitions}
+          states={payload.states}
+          properties={payload.properties}
+          formTemplates={FORM_TEMPLATES}
+          onChange={(transitions) => setPayload(p => ({ ...p, transitions }))}
+          focus={focus.panel === 'transitions' ? focus.target : null}
+        />
+      </main>
+
+      <PublishDialog open={publishOpen} errorCount={validation.errorCount} onCancel={() => setPublishOpen(false)} onPublish={onPublish} />
+      <ArchiveDialog open={archiveOpen} mode={template.isActive ? 'archive' : 'reactivate'} classDisplay={SEED.classDisplayName} version={template.currentVersionNumber} onCancel={() => setArchiveOpen(false)} onSubmit={onArchiveSubmit} />
+      <ConfirmDialog open={discardOpen} title="Discard your changes?" body="All unsaved edits will be lost. The published version is preserved." confirmLabel="Discard draft" tone="danger" onConfirm={onDiscardConfirm} onCancel={() => setDiscardOpen(false)} />
+      <StateDiagramModal open={diagramOpen} payload={payload} onClose={() => setDiagramOpen(false)} />
+
+      {toast && <div className={`lf-toast lf-toast--${toast.tone}`} role="status">{toast.msg}</div>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+.listWrapper {
+  margin-top: 1rem;
+}
+
+.count {
+  font-size: 12px;
+  color: var(--bhrigu-grey-dark);
+  margin-bottom: 8px;
+}
+
+.entryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+
+  > * {
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+
+.skeletonCard {
+  padding: 16px !important;
+  min-height: 140px;
+  box-sizing: border-box;
+}
+
+.emptyState {
+  padding-top: var(--spacing-24, 24px) !important;
+}
+
+.sentinel {
+  height: 1px;
+  margin-top: 1rem;
+}

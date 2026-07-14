@@ -1,0 +1,112 @@
+.card {
+  padding: var(--spacing-16) !important;
+  box-sizing: border-box;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+.topSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.idSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.entryIdLabel {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.entryIdValue {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pendingReviewTag {
+  background-color: var(--color-bg-primary) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-text-primary) !important;
+  flex-shrink: 0;
+}
+
+.version {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.detailsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.detailIcon {
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+}
+
+.detailContent {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  min-width: 0;
+}
+
+.detailLabel {
+  font-weight: var(--font-weight-regular);
+  flex-shrink: 0;
+}
+
+.detailValue {
+  font-weight: var(--font-weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusOnTime {
+  color: var(--bhrigu-success) !important;
+}
+
+.statusLate {
+  color: var(--bhrigu-error) !important;
+}

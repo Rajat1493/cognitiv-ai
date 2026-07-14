@@ -1,0 +1,73 @@
+.bo-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  padding: var(--spacing-4) 10px;
+  border-radius: var(--bo-r-pill);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.bo-status--effective {
+  background: var(--bo-success-bg);
+  color: var(--bo-success);
+}
+
+.bo-status--pending {
+  background: var(--bo-warning-bg);
+  color: var(--bo-warning-strong);
+}
+
+.bo-status--draft {
+  background: var(--bo-chip-bg);
+  color: var(--bo-ink-2);
+  border: 1px solid var(--bo-line);
+}
+
+.bo-status--superseded {
+  background: #e0f0fa;
+  color: #1f4f7c;
+}
+
+.bo-status--archived {
+  background: #d1d5db;
+  color: #1f2937;
+}
+
+.bo-status--cancelled {
+  background: var(--bo-chip-bg);
+  color: var(--bo-muted);
+  text-decoration: line-through;
+}
+
+.bo-status--discarded {
+  background: var(--bo-danger-bg);
+  color: var(--bo-danger);
+}
+
+.bo-status--neutral {
+  background: var(--bo-chip-bg);
+  color: var(--bo-muted);
+}
+
+.bo-status--success {
+  background: var(--bo-success-bg);
+  color: var(--bo-success);
+}
+
+.bo-status--warning {
+  background: var(--bo-warning-bg);
+  color: var(--bo-warning-strong);
+}
+
+.bo-status--danger {
+  background: var(--bo-danger-bg);
+  color: var(--bo-danger);
+}
+
+.bo-status--info {
+  background: var(--bo-teal-100);
+  color: var(--bo-teal-800);
+}

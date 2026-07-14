@@ -1,0 +1,30 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: fit-content;
+  padding: var(--spacing-4) 10px;
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bhrigu-tertiary);
+  cursor: pointer;
+  color: var(--color-text-brand-bold);
+  font-family: var(--font-family-primary, 'Satoshi Variable', sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+  gap: var(--spacing-8);
+  transition: all 150ms ease-in-out;
+
+  &:hover {
+    background: var(--bhrigu-primary);
+    border-color: var(--bhrigu-primary);
+    color: var(--color-text-inverse);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}

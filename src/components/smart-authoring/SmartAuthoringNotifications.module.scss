@@ -1,0 +1,111 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Shared notification row */
+.infoNotification,
+.warningNotification {
+  display: flex;
+  height: 48px;
+  padding-left: 16px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.infoNotification {
+  border-left: 3px solid #034666;
+  background: #edf5ff;
+}
+
+.warningNotification {
+  border-left: 3px solid #f1c21b;
+  background: #fcf4d6;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  color: var(--cds-support-info, #0043ce);
+}
+
+.warningIcon {
+  flex-shrink: 0;
+  color: #f1c21b;
+}
+
+.notificationContent {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px;
+  flex: 1;
+  padding: 0 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.notificationTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #161616;
+  line-height: 18px;
+  letter-spacing: 0.16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.notificationMessage {
+  font-size: 14px;
+  font-weight: 400;
+  color: #161616;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notificationClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #161616;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 0 16px 16px 0;
+  }
+}
+
+.errorNotification {
+  display: flex;
+  height: 48px;
+  padding-left: 16px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 16px;
+  flex-shrink: 0;
+  border-left: 3px solid #da1e28;
+  background: #fff1f1;
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  color: var(--cds-support-error, #da1e28);
+}
+
+.notificationErrorMessage {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-text-error, #da1e28);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,207 @@
+// =============================================================================
+// Login Form — matches Figma node 85:10462
+// =============================================================================
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+// =============================================================================
+// Fields
+// =============================================================================
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  color: #525252;
+  padding-bottom: var(--spacing-8);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-bottom: var(--spacing-8);
+
+  .label {
+    padding-bottom: 0;
+  }
+}
+
+.infoButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #525252;
+  cursor: pointer;
+}
+
+// =============================================================================
+// Input fields
+// =============================================================================
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input,
+.select {
+  width: 100%;
+  height: 48px;
+  padding: 15px var(--spacing-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 150ms ease;
+
+  &::placeholder {
+    color: var(--bhrigu-placeholder);
+  }
+
+  &:focus {
+    border-color: var(--bhrigu-primary);
+  }
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z' fill='%232d2d2d'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+}
+
+.inputError {
+  .input,
+  .select {
+    border-color: var(--bhrigu-error);
+  }
+}
+
+.inputErrorIcon {
+  position: absolute;
+  right: var(--spacing-16);
+  display: flex;
+  color: var(--bhrigu-error);
+  pointer-events: none;
+}
+
+.errorText {
+  margin: var(--spacing-4) 0 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-error);
+  line-height: var(--line-height-normal);
+}
+
+// =============================================================================
+// Links
+// =============================================================================
+
+.link {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-tertiary);
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--bhrigu-primary);
+  }
+}
+
+.helpLink {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-tertiary);
+  text-decoration: underline;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--bhrigu-primary);
+  }
+}
+
+// =============================================================================
+// Submit button
+// =============================================================================
+
+.submitButton {
+  display: block;
+  width: 100%;
+  padding: 3px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--bhrigu-primary);
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-inverse);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--bhrigu-tertiary);
+  }
+}
+
+.submitButtonInner {
+  display: block;
+  padding: 13px 12px;
+}
+
+.submitButtonDisabled {
+  background-color: var(--bhrigu-disabled);
+  cursor: not-allowed;
+
+  &:hover {
+    background-color: var(--bhrigu-disabled);
+  }
+}

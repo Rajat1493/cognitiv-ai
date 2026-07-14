@@ -1,0 +1,369 @@
+// Dark-theme expression editor
+// Background palette (Catppuccin Mocha-inspired):
+//   crust  #11111b  toolbar / footer bg
+//   base   #1e1e2e  editor bg
+//   border #313244  dividers
+//   text   #cdd6f4  default text
+//   muted  #6c7086  placeholder / muted text
+
+$editor-bg: #1e1e2e;
+$toolbar-bg: #181825;
+$border-color: #313244;
+$text-color: #cdd6f4;
+$muted-color: #6c7086;
+$valid-color: #a6e3a1;
+$error-color: #f38ba8;
+$hover-bg: rgba(255, 255, 255, 0.06);
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--bhrigu-grey-dark);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+// ── Main container ────────────────────────────────────────────────────────────
+.editorWrap {
+  border: 1px solid $border-color;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: $editor-bg;
+  transition: border-color 0.15s;
+
+  &:focus-within {
+    border-color: var(--bhrigu-primary);
+  }
+}
+
+.editorDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+// ── Toolbar ───────────────────────────────────────────────────────────────────
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  background: $toolbar-bg;
+  border-bottom: 1px solid $border-color;
+  flex-shrink: 0;
+
+  // push Validate to right
+  .validateBtn {
+    margin-left: auto;
+  }
+}
+
+// ── Dropdown ──────────────────────────────────────────────────────────────────
+.dropdown {
+  position: relative;
+}
+
+.dropdownTrigger {
+  background: transparent;
+  border: none;
+  color: $text-color;
+  font-size: 11px;
+  font-family: inherit;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s;
+
+  &:hover:not(:disabled) {
+    background: $hover-bg;
+  }
+
+  &:disabled {
+    color: $muted-color;
+    cursor: not-allowed;
+  }
+}
+
+.caret {
+  font-size: 9px;
+  margin-left: 3px;
+  opacity: 0.7;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 100;
+  background: #24273a;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  min-width: 180px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: $text-color;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  padding: 5px 12px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    background: $hover-bg;
+    color: #fff;
+  }
+}
+
+.dropdownEmpty {
+  display: block;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: $muted-color;
+  font-style: italic;
+}
+
+// ── Validate button ───────────────────────────────────────────────────────────
+.validateBtn {
+  background: transparent;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  color: $text-color;
+  font-size: 11px;
+  font-family: inherit;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    border-color 0.1s;
+
+  &:hover:not(:disabled) {
+    background: $hover-bg;
+    border-color: var(--bhrigu-primary);
+    color: #fff;
+  }
+
+  &:disabled {
+    color: $muted-color;
+    cursor: not-allowed;
+    border-color: transparent;
+  }
+}
+
+// ── Editor area ───────────────────────────────────────────────────────────────
+// Shared monospace settings used by both the textarea and the highlight layer
+$editor-font: 'IBM Plex Mono', 'Fira Mono', monospace;
+$editor-font-size: 13px;
+$editor-line-height: 1.65;
+$editor-padding: 10px 12px;
+$editor-min-h: 80px;
+$editor-max-h: 220px;
+
+.editorArea {
+  position: relative;
+  min-height: $editor-min-h;
+  max-height: $editor-max-h;
+  background: $editor-bg;
+  overflow: hidden;
+}
+
+// The rendered highlight layer sits behind the textarea
+.highlight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  padding: $editor-padding;
+  font-family: $editor-font;
+  font-size: $editor-font-size;
+  line-height: $editor-line-height;
+  color: $text-color;
+  z-index: 1;
+}
+
+// The actual editable surface — transparent text so the highlight shows through
+.textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: transparent;
+  caret-color: $text-color;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: auto;
+  padding: $editor-padding;
+  font-family: $editor-font;
+  font-size: $editor-font-size;
+  line-height: $editor-line-height;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  z-index: 2;
+
+  &::placeholder {
+    color: $muted-color;
+  }
+
+  &::selection {
+    background: rgba(137, 180, 250, 0.25); // blue selection tint shows through
+  }
+}
+
+// ── Token colours ─────────────────────────────────────────────────────────────
+.tokKeyword {
+  color: #89b4fa;
+} // blue
+.tokFunction {
+  color: #cba6f7;
+} // lavender
+.tokString {
+  color: #a6e3a1;
+} // green
+.tokNumber {
+  color: #fab387;
+} // peach
+.tokOperator {
+  color: #89dceb;
+} // cyan
+.tokOperand {
+  color: #f9e2af;
+} // yellow
+.tokInvalid {
+  color: #f38ba8;
+} // red
+
+// Wavy red underline on tokens that have a lint error
+.tokError {
+  text-decoration: underline wavy #f38ba8;
+  text-decoration-skip-ink: none;
+}
+
+// ── Autocomplete dropdown ─────────────────────────────────────────────────────
+.acDropdown {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 8px;
+  z-index: 200;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  background: #24273a;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  min-width: 220px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.acItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 12px;
+  font-family: $editor-font;
+  font-size: 11px;
+  color: $text-color;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+
+  &:hover {
+    background: $hover-bg;
+  }
+}
+
+.acItemActive {
+  background: rgba(137, 180, 250, 0.15);
+  color: #fff;
+}
+
+.acDetail {
+  font-size: 10px;
+  color: $muted-color;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
+
+// ── Error tooltip ─────────────────────────────────────────────────────────────
+.errorTooltip {
+  z-index: 300;
+  background: #1e1e2e;
+  border: 1px solid #f38ba8;
+  border-radius: 4px;
+  color: #f38ba8;
+  font-family: 'IBM Plex Mono', 'Fira Mono', monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 4px 8px;
+  max-width: 320px;
+  pointer-events: none;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+.footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 4px 12px;
+  background: $toolbar-bg;
+  border-top: 1px solid $border-color;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  flex-shrink: 0;
+}
+
+.footerIcon {
+  font-weight: 700;
+}
+
+.footerValid {
+  color: $valid-color;
+}
+
+.footerError {
+  color: $error-color;
+}
+
+.errorList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.errorItem {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  line-height: 1.5;
+}

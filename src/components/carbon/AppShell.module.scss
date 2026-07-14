@@ -1,0 +1,20 @@
+// Account for Carbon's fixed header (3rem = 48px)
+$header-height: 3rem;
+
+.mainLayout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+  height: calc(100vh - #{$header-height});
+  margin-top: $header-height;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}

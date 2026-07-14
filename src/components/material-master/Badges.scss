@@ -1,0 +1,46 @@
+.bo-source-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+  padding: 2px var(--spacing-8);
+  border-radius: var(--bo-r-pill);
+  text-transform: uppercase;
+
+  &.is-app {
+    background: var(--bo-success-bg);
+    color: var(--bo-success);
+  }
+
+  &.is-erp {
+    background: var(--bo-teal-100);
+    color: var(--bo-teal-800);
+  }
+}
+
+.bo-domain-flags {
+  display: inline-flex;
+  gap: var(--spacing-4);
+}
+
+.bo-domain-flag {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: var(--bo-r-tree);
+  border: 1px solid;
+
+  &.is-active {
+    background: var(--bo-teal-50);
+    border-color: var(--bo-teal-600);
+    color: var(--bo-teal-800);
+  }
+
+  &.is-inactive {
+    background: var(--bo-chip-bg);
+    border-color: var(--bo-line-2);
+    color: var(--bo-muted-2);
+  }
+}

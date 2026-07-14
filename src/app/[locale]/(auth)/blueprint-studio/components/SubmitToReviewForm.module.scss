@@ -1,0 +1,257 @@
+.submitToReviewForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  .workflowType {
+    overflow: hidden;
+    color: var(--Black-Ink, #2d2d2d);
+    text-overflow: ellipsis;
+    font-family: 'Satoshi Variable';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 8px;
+  }
+
+  .blueprintDefault {
+    display: flex;
+    height: 24px;
+    padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+    align-items: center;
+    border-radius: 1000px;
+    background: var(--Bhrigu-Secondary, #b57a00);
+    color: var(--White, #fff);
+    font-family: 'Satoshi Variable';
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    width: fit-content;
+  }
+
+  .workflowSelectors {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-16, 16px);
+
+    .workflowSelector {
+      display: flex;
+      padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-4, 4px);
+      flex: 1 0 0;
+      border-radius: var(--spacing-16, 16px);
+      border: 1px solid var(--Grey-00, #d9d9d9);
+      background: var(--Grey-Light, #f9f9f9);
+      cursor: pointer;
+
+      &.selected {
+        border: 1px solid var(--Bhrigu-Tertiary, #034666);
+        background: var(--Bhrigu-Highlight-Light, #ecf3ff);
+      }
+    }
+
+    .workflowIcons {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+
+      .workflowIcon {
+        display: flex;
+        width: 52px;
+        height: 44px;
+        padding: var(--spacing-8, 8px);
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        aspect-ratio: 13/11;
+        border-radius: var(--spacing-8, 8px);
+        border: 1px solid var(--Grey-00, #d9d9d9);
+        background: var(--Grey-Light, #f9f9f9);
+      }
+    }
+
+    .workflowTitle {
+      color: var(--Black-Ink, #2d2d2d);
+      font-family: 'Satoshi Variable';
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    .workflowSignatures {
+      color: var(--Black-Ink, #2d2d2d);
+      font-family: 'Satoshi Variable';
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+  }
+
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8, 8px);
+
+    .filterIcon {
+      border-radius: var(--spacing-8, 8px);
+      background: var(--Grey-Dark, #6f6f6f);
+      display: flex;
+      min-width: 32px;
+      min-height: 32px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .filtersLabel {
+      color: var(--Grey-Dark, #6f6f6f);
+      font-family: 'Satoshi Variable';
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .filterTag:not(.selectedFilterTag):not(:disabled) {
+      cursor: pointer;
+    }
+
+    .searchInput {
+      :global(.cds--search-input) {
+        border-radius: var(--spacing-32, 32px);
+        border: 1px solid var(--Grey-00, #d9d9d9);
+        background: var(--White, #fff);
+      }
+    }
+  }
+
+  .userLoader {
+    justify-content: center;
+  }
+
+  .userList {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+    max-height: 295px;
+    overflow: auto;
+    position: relative;
+
+    .userContainer {
+      display: flex;
+      padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
+      align-items: center;
+      gap: 10px;
+      border-radius: var(--spacing-16, 16px);
+      border: 1px solid var(--Grey-00, #d9d9d9);
+      background: var(--White, #fff);
+      width: 100%;
+      cursor: pointer;
+
+      &.selected {
+        border-radius: var(--spacing-16, 16px);
+        border: 1px solid var(--Bhrigu-Tertiary, #034666);
+        background: var(--Bhrigu-Highlight-Light, #ecf3ff);
+      }
+
+      .userAvatar {
+        border-radius: 100%;
+      }
+
+      .userInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: left;
+
+        .userName {
+          color: var(--Black-Ink, #2d2d2d);
+          font-family: 'Satoshi Variable';
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+        }
+
+        .userJob {
+          color: var(--Grey-Dark, #6f6f6f);
+          font-family: 'Satoshi Variable';
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+      }
+
+      .userRole {
+        margin-left: auto;
+        color: white;
+        border: none;
+
+        &.Reviewer {
+          background: var(--Bhrigu-Tertiary, #034666);
+        }
+
+        &.Approver {
+          background: var(--Parallel-Medium, #4589ff);
+        }
+      }
+
+      .noResults {
+        color: var(--Grey-Dark, #6f6f6f);
+        font-family: 'Satoshi Variable';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+    }
+  }
+
+  .reasonTextArea {
+    :global(.cds--label) {
+      color: var(--Black-Ink, #2d2d2d);
+
+      /* Caption */
+      font-family: 'Satoshi Variable';
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+
+      &::after {
+        content: '*';
+        margin-left: 4px;
+        color: var(--Error-State, #d64545);
+
+        /* Caption */
+        font-family: 'Satoshi Variable';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+    }
+
+    :global(.cds--text-area) {
+      display: flex;
+      height: 159px;
+      padding: 16px;
+      align-items: flex-start;
+      gap: 16px;
+      align-self: stretch;
+      border-radius: var(--spacing-16, 16px);
+      border: 1px solid var(--Grey-00, #d9d9d9);
+      background: var(--White, #fff);
+      resize: none;
+    }
+  }
+}

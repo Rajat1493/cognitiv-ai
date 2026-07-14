@@ -1,0 +1,227 @@
+.propertiesContent {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.propertiesBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-16);
+}
+
+.elementHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border: 1px solid var(--bhrigu-purple);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-16);
+}
+
+.elementTypeBadge {
+  flex-shrink: 0;
+  padding: var(--spacing-4) var(--spacing-8);
+  background: var(--bhrigu-purple);
+  color: var(--bhrigu-white);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.elementLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bhrigu-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.propertiesEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-24) var(--spacing-16);
+}
+
+.bhriguLogo {
+  margin-bottom: var(--spacing-4);
+}
+
+.emptyTitle {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-black-ink);
+}
+
+.emptySub {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-black-ink);
+  line-height: var(--line-height-normal);
+}
+
+.propsContainer {
+  border-radius: var(--spacing-16);
+  border: 1px solid var(--bhrigu-grey-00);
+  background: var(--bhrigu-white);
+  padding: var(--spacing-16);
+}
+
+.propsContainerDisabled {
+  border-color: transparent;
+  background: transparent;
+}
+
+// 3x3 property grid
+.propsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-12);
+}
+
+.propsGridDisabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.propItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  background: var(--bhrigu-grey-light);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-default);
+
+  &:hover:not(:disabled) {
+    background: var(--bhrigu-highlight);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.propItemActive {
+  background: var(--bhrigu-highlight) !important;
+  outline: 1px solid var(--bhrigu-tertiary);
+  outline-offset: -1px;
+
+  .propIconWrap {
+    color: var(--bhrigu-tertiary);
+  }
+
+  .propLabel {
+    color: var(--bhrigu-tertiary);
+    font-weight: 500;
+  }
+}
+
+.propIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 44px;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-sm);
+  background: var(--bhrigu-grey-light);
+  color: var(--bhrigu-black-ink);
+}
+
+.propLabel {
+  font-size: var(--font-size-label);
+  color: var(--bhrigu-black-ink);
+  text-align: center;
+}
+
+// =============================================================================
+// Property form — Identity / Configuration accordion sections
+// =============================================================================
+.panelForm {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-16);
+}
+
+.section {
+  border-top: 1px solid var(--bhrigu-grey-00);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  padding: var(--spacing-16) 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--bhrigu-black-ink);
+  text-align: left;
+}
+
+.sectionTitle {
+  flex: 1;
+  font-size: 16px;
+  color: var(--bhrigu-black-ink);
+}
+
+.chevronOpen {
+  transform: rotate(-180deg);
+  transition: transform 0.2s ease;
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+}
+
+.halfRow {
+  width: 50%;
+}
+
+.resetButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  margin-top: var(--spacing-16);
+  padding: var(--spacing-12) 13px;
+  background: var(--bhrigu-white);
+  color: var(--bhrigu-tertiary);
+  border: 1px solid var(--bhrigu-tertiary);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition-default);
+
+  &:hover:not(:disabled) {
+    background: var(--bhrigu-highlight);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

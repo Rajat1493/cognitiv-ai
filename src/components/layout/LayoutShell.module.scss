@@ -1,0 +1,31 @@
+// =============================================================================
+// LayoutShell — main app grid matching Figma "Desktop - 1440 px" (167:25990)
+// =============================================================================
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 1440px;
+  padding: 0 var(--spacing-16);
+  background-color: var(--bhrigu-grey-light);
+}
+
+.headerArea {
+  flex-shrink: 0;
+}
+
+.bodyArea {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-16);
+  overflow-y: auto;
+  overflow-x: hidden;
+}

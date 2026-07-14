@@ -1,0 +1,13 @@
+.wrap {
+  :global(.cds--radio-button-group) {
+    flex-direction: column;
+    gap: var(--spacing-8);
+  }
+}
+
+.legend {
+  display: block;
+  font-size: 12px;
+  color: var(--bhrigu-grey-dark);
+  margin-bottom: var(--spacing-8);
+}

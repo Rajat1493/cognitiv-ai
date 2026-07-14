@@ -1,0 +1,178 @@
+/* StateDiagramModal.scss */
+
+.lf-diagram {
+  width: min(1200px, 95vw);
+  height: min(840px, 90vh);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  animation: lf-pop-in 160ms ease;
+}
+
+.lf-diagram__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--spacing-16) var(--spacing-20);
+  border-bottom: 1px solid var(--color-divider);
+}
+.lf-diagram__title { margin: 0; font-size: 16px; font-weight: 700; }
+.lf-diagram__sub   { margin: 2px 0 0; font-size: 12px; color: var(--color-text-secondary); }
+.lf-diagram__tools { display: flex; align-items: center; gap: var(--spacing-8); }
+
+.lf-diagram__direction {
+  display: flex;
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+.lf-diagram__dir-btn {
+  border: none; background: transparent;
+  width: 28px; height: 24px;
+  font-size: 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+.lf-diagram__dir-btn.is-active {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.lf-diagram__overlay-banner {
+  background: var(--bhrigu-warning-bg);
+  color: #5e3f00;
+  border-bottom: 1px solid var(--bhrigu-secondary);
+  padding: 10px var(--spacing-20);
+  font-size: 13px;
+}
+
+.lf-diagram__legend {
+  display: flex; gap: var(--spacing-16); flex-wrap: wrap;
+  padding: 8px var(--spacing-20);
+  background: var(--color-bg-secondary);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-divider);
+}
+.lf-diagram__legend-item {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.lf-diagram__swatch {
+  width: 18px; height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--bhrigu-primary);
+}
+.lf-diagram__swatch--initial {
+  background: var(--bhrigu-success-bg);
+  border-color: var(--bhrigu-success-icon);
+}
+.lf-diagram__swatch--orphan {
+  background: transparent;
+  border: 2px dashed var(--color-text-subtle);
+}
+.lf-diagram__swatch--deadend {
+  background: var(--bhrigu-warning-bg);
+  border-color: var(--bhrigu-secondary);
+}
+.lf-diagram__swatch--terminal {
+  background: #fef2f2;
+  border-color: #991b1b;
+}
+
+.lf-diagram__content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.lf-diagram__canvas {
+  flex: 1;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 1px 1px, var(--color-divider) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    var(--color-bg-primary);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+.lf-diagram__canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lf-diagram__empty {
+  text-align: center;
+  padding: var(--spacing-32);
+  color: var(--color-text-secondary);
+  margin: auto;
+}
+.lf-diagram__empty h4 { margin: var(--spacing-12) 0 4px; font-size: 16px; color: var(--color-text-primary); }
+.lf-diagram__empty p  { margin: 0; font-size: 13px; }
+.lf-diagram__empty-icon {
+  font-size: 48px;
+  color: var(--color-text-subtle);
+}
+
+/* Properties side panel */
+.lf-diagram__props-panel {
+  width: 240px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--color-divider);
+  background: var(--color-bg-secondary);
+  overflow-y: auto;
+  padding: var(--spacing-12);
+}
+.lf-diagram__props-title {
+  margin: 0 0 var(--spacing-8);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.lf-diagram__props-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lf-diagram__props-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm, 6px);
+  font-size: 12px;
+}
+.lf-diagram__props-name {
+  flex: 1;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lf-diagram__props-type {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-sunken);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.lf-diagram__props-badge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bhrigu-error, #d64545);
+  letter-spacing: 0.3px;
+}

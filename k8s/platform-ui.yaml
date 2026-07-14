@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-ui
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-ui
+  namespace: platform-ui
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: platform-ui
+  template:
+    metadata:
+      labels:
+        app: platform-ui
+    spec:
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: management
+          effect: NoSchedule
+      containers:
+        - name: platform-ui
+          image: 137373078906.dkr.ecr.eu-north-1.amazonaws.com/brone-sandbox:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /en
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /en
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 6
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: SKIP_ENV_VALIDATION
+              value: '1'
+          envFrom:
+            - configMapRef:
+                name: platform-ui-config
+            - secretRef:
+                name: auth0-ui
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-ui
+  namespace: platform-ui
+spec:
+  selector:
+    app: platform-ui
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: LoadBalancer

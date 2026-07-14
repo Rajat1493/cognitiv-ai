@@ -1,0 +1,73 @@
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+  max-width: 560px;
+  width: 100%;
+}
+
+.warning {
+  background-color: var(--bhrigu-warning-bg);
+
+  .icon {
+    color: var(--bhrigu-warning-icon);
+  }
+}
+
+.success {
+  background-color: var(--bhrigu-success-bg);
+
+  .icon {
+    color: var(--bhrigu-success-icon);
+  }
+}
+
+.error {
+  background-color: var(--bhrigu-error-light);
+
+  .icon {
+    color: var(--bhrigu-error);
+  }
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+  color: var(--color-text-primary);
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+}
+
+.message {
+  font-weight: var(--font-weight-regular);
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}

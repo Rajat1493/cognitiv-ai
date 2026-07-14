@@ -1,0 +1,38 @@
+/* Lifecycle editor wrapper class.
+   Defines additional tokens needed by lifecycle editor components
+   that aren't in the project-wide _tokens.scss. */
+.lf-root {
+  /* Extra semantic tokens */
+  --color-text-subtle: #9e9e9e;
+  --color-text-inverse: var(--bhrigu-white);
+  --color-bg-sunken: #f4f4f4;
+  --color-border-strong: #b3b3b3;
+  --color-divider: #f0f0f0;
+
+  /* Extra spacing */
+  --spacing-20: 20px;
+
+  /* Extra radii */
+  --radius-pill: 1000px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  /* Typography */
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  font-family: var(--font-family-primary);
+  color: var(--color-text-primary);
+}
+
+/* Utility for stripping default button styles */
+.lf-btn-reset {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}

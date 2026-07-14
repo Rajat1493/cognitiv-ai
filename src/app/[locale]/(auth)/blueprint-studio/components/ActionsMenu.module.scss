@@ -1,0 +1,112 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  height: 32px;
+  padding: 0 var(--spacing-12) 0 var(--spacing-16);
+  border: 1px solid var(--bhrigu-tertiary);
+  border-radius: var(--radius-sm);
+  color: var(--bhrigu-tertiary);
+  font-size: var(--font-size-body);
+  font-family: inherit;
+  background: var(--bhrigu-white);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: rgba(3, 70, 102, 0.08);
+  }
+
+  svg {
+    fill: var(--bhrigu-tertiary);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+
+  &[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 187px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bhrigu-grey-00);
+  background: var(--bhrigu-white);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  z-index: 9000;
+  overflow: hidden;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 100%;
+  padding: 15px var(--spacing-16);
+  background: var(--bhrigu-white);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.16px;
+  color: var(--color-text-secondary);
+
+  &:hover {
+    background: var(--bhrigu-grey-light);
+  }
+
+  // Subtle separator line anchored 16px from left, spanning to 16px from right
+  // Shown on all items except the first
+  &:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 0;
+    height: 1px;
+    background: #c6c6c6;
+  }
+}
+
+.itemIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+.itemLabel {
+  flex: 1;
+}
+
+.submenuIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  svg {
+    fill: currentColor;
+  }
+}

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-ui
+  namespace: platform-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: platform-ui
+  template:
+    metadata:
+      labels:
+        app: platform-ui
+    spec:
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: management
+          effect: NoSchedule
+      containers:
+        - name: platform-ui
+          image: 137373078906.dkr.ecr.eu-north-1.amazonaws.com/brone-sandbox:platform-ui
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: 'production'
+            - name: SKIP_ENV_VALIDATION
+              value: '1'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-ui
+  namespace: platform-ui
+spec:
+  selector:
+    app: platform-ui
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: LoadBalancer

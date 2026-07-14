@@ -1,0 +1,20 @@
+.wrap {
+  :global(.cds--text-area) {
+    border: 1px solid var(--bhrigu-grey-00) !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--bhrigu-white) !important;
+    color: var(--bhrigu-grey-dark);
+    font-size: 16px;
+    resize: none;
+  }
+
+  :global(.cds--label) {
+    font-size: 12px;
+    color: var(--bhrigu-grey-dark);
+    font-weight: 400;
+  }
+}
+
+.req {
+  color: var(--bhrigu-error);
+}

@@ -1,0 +1,30 @@
+.wrap {
+  :global(.cds--select-input) {
+    border: 1px solid var(--bhrigu-grey-00) !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--bhrigu-white) !important;
+    color: var(--bhrigu-black-ink);
+    font-size: 14px;
+  }
+
+  :global(.cds--label) {
+    font-size: 12px;
+    color: var(--bhrigu-grey-dark);
+    font-weight: 400;
+  }
+
+  :global(.cds--select__arrow) {
+    fill: var(--bhrigu-black-ink);
+  }
+}
+
+.active {
+  :global(.cds--select-input) {
+    border-color: var(--bhrigu-tertiary) !important;
+    background: #ecf3ff !important;
+  }
+}
+
+.req {
+  color: var(--bhrigu-error);
+}

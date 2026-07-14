@@ -1,0 +1,835 @@
+// =============================================================================
+// Blueprint Studio — page.module.scss
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Page wrapper
+// ---------------------------------------------------------------------------
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  height: calc(100vh - var(--header-height) - var(--spacing-16) - var(--spacing-16));
+  min-height: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Button HOC — Icon Button (text left, icon right)
+// ---------------------------------------------------------------------------
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.iconButtonText {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.iconButtonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+// Button HOC — Text Button (text centered, no icon)
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.textButtonLabel {
+  text-align: center;
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------
+// 1. Top Header Row
+// ---------------------------------------------------------------------------
+.headerRow {
+  flex-shrink: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--bhrigu-black-ink);
+  line-height: var(--line-height-tight);
+}
+
+// ---------------------------------------------------------------------------
+// 2. Controls Row
+// ---------------------------------------------------------------------------
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  flex-shrink: 0;
+}
+
+// S14: save error inline notification — spans full width between controls and body
+.saveErrorNotification {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.controlsLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.domainLabel {
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-black-ink);
+  white-space: nowrap;
+}
+
+.domainSelect {
+  min-width: 200px;
+
+  :global(.cds--select-input) {
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--bhrigu-grey-00) !important;
+    color: var(--bhrigu-placeholder);
+    font-size: var(--font-size-body);
+  }
+}
+
+.controlsRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.outlineBtn {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 var(--spacing-12) 0 var(--spacing-16);
+  border: 1px solid var(--bhrigu-tertiary);
+  border-radius: var(--radius-sm);
+  color: var(--bhrigu-tertiary);
+  font-size: var(--font-size-body);
+  background: var(--bhrigu-white);
+
+  &:hover {
+    background-color: rgba(3, 70, 102, 0.08);
+  }
+
+  svg {
+    fill: var(--bhrigu-tertiary);
+  }
+}
+
+.primaryBtn {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 var(--spacing-12) 0 var(--spacing-16);
+  border: none;
+  border-radius: var(--spacing-8, 8px);
+  background: var(--Bhrigu-Primary, #008aad);
+  color: var(--bhrigu-white);
+  font-size: var(--font-size-body);
+
+  &:hover {
+    background: #007a9a;
+  }
+
+  svg {
+    fill: var(--bhrigu-white);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. Body (three columns)
+// ---------------------------------------------------------------------------
+.body {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-16);
+  min-height: 0;
+  flex: 1;
+}
+
+// -- Shared panel styles --
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-8);
+  margin: 0 var(--spacing-8);
+  border-bottom: 1px solid var(--bhrigu-grey-00);
+  flex-shrink: 0;
+}
+
+.panelTitle {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-black-ink);
+}
+
+.collapseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bhrigu-grey-dark);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Collapsed panel (shared by Palette & Properties)
+// ---------------------------------------------------------------------------
+.collapsedPanel {
+  width: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-xl);
+  background: var(--bhrigu-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.collapsedExpandBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--spacing-12) 0;
+  border: 0;
+  background: transparent;
+  color: var(--bhrigu-grey-dark);
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: -2px;
+  }
+}
+
+.collapsedDivider {
+  width: calc(100% - var(--spacing-16));
+  height: 0;
+  border-top: 1px solid var(--bhrigu-grey-00);
+  flex-shrink: 0;
+}
+
+.collapsedTextWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--spacing-16);
+}
+
+.collapsedLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-black-ink);
+  letter-spacing: 0.06em;
+  user-select: none;
+}
+
+// ---------------------------------------------------------------------------
+// Palette — Expanded
+// ---------------------------------------------------------------------------
+.paletteExpanded {
+  width: 340px;
+  flex: 0 0 340px;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-xl);
+  background: var(--bhrigu-grey-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// Palette search and body styles moved to PaletteContent.module.scss
+
+// ---------------------------------------------------------------------------
+// Canvas
+// ---------------------------------------------------------------------------
+.canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-xl);
+  background: var(--bhrigu-grey-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.canvasToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-12) var(--spacing-16);
+  flex-shrink: 0;
+}
+
+.canvasToolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.canvasToolbarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+// Grid/Code toggle pill
+.viewToggle {
+  display: inline-flex;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: var(--bhrigu-white);
+  color: var(--bhrigu-grey-dark);
+  cursor: pointer;
+
+  &:hover:not(.toggleBtnActive) {
+    background: var(--bhrigu-grey-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: -2px;
+  }
+}
+
+.toggleBtnActive {
+  background: var(--bhrigu-primary) !important;
+  color: var(--bhrigu-white) !important;
+
+  svg {
+    fill: var(--bhrigu-white) !important;
+  }
+}
+
+.toolbarIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-sm);
+  background: var(--bhrigu-white);
+  color: var(--bhrigu-grey-dark);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--bhrigu-grey-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.zoomLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 var(--spacing-8);
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-sm);
+  background: var(--bhrigu-white);
+  font-size: var(--font-size-body);
+  color: var(--bhrigu-black-ink);
+  user-select: none;
+}
+
+.validateBtn {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 var(--spacing-12) 0 var(--spacing-16);
+  border: 1px solid var(--bhrigu-tertiary);
+  border-radius: var(--radius-sm);
+  color: var(--bhrigu-tertiary);
+  font-size: var(--font-size-body);
+  background: var(--bhrigu-white);
+
+  &:hover {
+    background-color: rgba(3, 70, 102, 0.08);
+  }
+
+  svg {
+    fill: var(--bhrigu-tertiary);
+  }
+}
+
+.canvasBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-16);
+  gap: var(--spacing-16);
+}
+
+.canvasBodyOver {
+  background-color: rgba(0, 138, 173, 0.04);
+  outline: 2px dashed var(--bhrigu-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+.canvasBodyOverInvalid {
+  background-color: rgba(214, 69, 69, 0.04);
+  outline: 2px dashed #d64545;
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+.dropZone {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  height: 64px;
+  padding-left: var(--spacing-16);
+  border: 1px dashed var(--bhrigu-grey-00);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dropZoneActive {
+  border-color: var(--bhrigu-primary);
+  background-color: rgba(0, 138, 173, 0.05);
+}
+
+.dropIcon {
+  fill: var(--bhrigu-placeholder);
+}
+
+.dropText {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-placeholder);
+}
+
+.canvasEmpty {
+  flex: 1;
+}
+
+// ---------------------------------------------------------------------------
+// Properties — Expanded
+// ---------------------------------------------------------------------------
+.propertiesExpanded {
+  width: 340px;
+  flex: 0 0 340px;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+// ---------------------------------------------------------------------------
+// 4. Status Bar
+// ---------------------------------------------------------------------------
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16);
+  background: var(--bhrigu-white);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-label);
+  color: var(--bhrigu-black-ink);
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+    fill: var(--bhrigu-grey-dark);
+  }
+}
+
+.statusChipCfr {
+  background: #edfcff;
+
+  svg {
+    fill: var(--bhrigu-primary);
+  }
+}
+
+// CFR compliance state variants
+.statusChipCfrCompliant {
+  background: #defbe6;
+
+  svg {
+    fill: #198038;
+  }
+
+  .statusChipValuePrimary,
+  .statusChipCfrStatus {
+    color: #198038;
+  }
+}
+
+.statusChipCfrWarning {
+  background: #fff8e1;
+
+  svg {
+    fill: #b57a00;
+  }
+
+  .statusChipValuePrimary,
+  .statusChipCfrStatus {
+    color: #b57a00;
+  }
+}
+
+.statusChipCfrNonCompliant {
+  background: #ffcaca;
+
+  svg {
+    fill: #d64545;
+  }
+
+  .statusChipValuePrimary,
+  .statusChipCfrStatus {
+    color: #d64545;
+  }
+}
+
+.statusChipCfrStatus {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+}
+
+.statusChipLabel {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: #364153;
+}
+
+.statusChipLabelGrey {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-grey-dark);
+}
+
+.statusChipValueTertiary {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-tertiary);
+}
+
+.statusChipValuePrimary {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-primary);
+}
+
+.lastModifiedChip {
+  display: flex;
+  padding: var(--spacing-8);
+  align-items: center;
+  gap: var(--spacing-8);
+  align-self: stretch;
+  border-radius: var(--spacing-8);
+  border: 1px solid #d9d9d9;
+  background: var(--bhrigu-white);
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+    fill: #6f6f6f;
+  }
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: var(--spacing-4);
+}
+
+.lastModifiedLabel {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: #6f6f6f;
+}
+
+.lastModifiedValue {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: #6f6f6f;
+}
+
+.legendDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendText {
+  font-size: var(--font-size-label);
+  color: #4a5565;
+}
+
+// Validation chip icon colour helpers
+.validationIconError {
+  fill: #d64545;
+}
+
+.validationIconWarning {
+  fill: #b57a00;
+}
+
+.validationIconClean {
+  fill: #198038;
+}
+
+.validationCountError {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: #d64545;
+}
+
+.validationCountWarning {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: #b57a00;
+}
+
+.validationCountClean {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: #198038;
+}
+
+// ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Canvas — node tree
+// ---------------------------------------------------------------------------
+.nodeTree {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.nodeCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: var(--radius-md);
+  background: var(--bhrigu-white);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    background: var(--bhrigu-grey-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.nodeCardSelected {
+  border-color: var(--bhrigu-primary);
+  background: rgba(3, 70, 102, 0.06);
+}
+
+.nodeTypeBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px var(--spacing-8);
+  border-radius: 9999px;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-white);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nodeName {
+  flex: 1;
+  font-size: var(--font-size-body);
+  color: var(--bhrigu-black-ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nodeSeq {
+  font-size: var(--font-size-label);
+  color: var(--bhrigu-grey-dark);
+  flex-shrink: 0;
+}
+
+.nodeChildren {
+  margin-left: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+// ---------------------------------------------------------------------------
+// Properties panel — selected node details
+// ---------------------------------------------------------------------------
+.propField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-12);
+}
+
+.propFieldLabel {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-grey-dark);
+}
+
+.propFieldValue {
+  font-size: var(--font-size-body);
+  color: var(--bhrigu-black-ink);
+  word-break: break-word;
+}
+
+.propSaveArea {
+  margin-top: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+// ---------------------------------------------------------------------------
+// Inline loading wrapper
+// ---------------------------------------------------------------------------
+.savingRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+// ---------------------------------------------------------------------------
+// Canvas — scrollable wrapper & zoom container (S10)
+// ---------------------------------------------------------------------------
+
+.canvasScrollable {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/**
+ * Zoom container — CSS `zoom` scales layout and visual simultaneously,
+ * ensuring scrollbars appear correctly at all zoom levels and DnD positions
+ * remain accurate (getBoundingClientRect returns zoomed values).
+ */
+.canvasZoomedContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: zoom 120ms ease;
+}
+
+// Zoom label as clickable reset button (inherits .zoomLabel base styles)
+.zoomLabelBtn {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-weight: var(--font-weight-medium);
+  transition: background-color 100ms ease;
+
+  &:hover {
+    background-color: var(--bhrigu-grey-light);
+  }
+}
+
+// Fullscreen tweaks — browser handles sizing; we just remove the border radius
+.canvas:fullscreen,
+.canvas:-webkit-full-screen {
+  border-radius: 0;
+  border-color: transparent;
+}

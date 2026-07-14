@@ -1,0 +1,30 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0 0 0 4px;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  vertical-align: middle;
+  line-height: 1;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: 9000;
+  background: var(--cds-background-inverse, #161616);
+  color: var(--cds-text-inverse, #fff);
+  border-radius: 2px;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: 220px;
+  pointer-events: none;
+  white-space: normal;
+}

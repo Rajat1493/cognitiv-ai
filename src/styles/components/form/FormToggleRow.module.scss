@@ -1,0 +1,22 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  :global(.cds--toggle__label-text) {
+    display: none;
+  }
+
+  :global(.cds--toggle-input:checked + .cds--toggle-input__label .cds--toggle__switch) {
+    background-color: #198038;
+  }
+
+  :global(.cds--toggle__check) {
+    display: none;
+  }
+
+  :global(.cds--form-item.cds--toggle) {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+}

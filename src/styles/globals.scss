@@ -1,0 +1,97 @@
+@use '@carbon/react';
+@use 'typography';
+@use 'tokens';
+@use 'material-layout';
+
+
+// =============================================================================
+// Global Resets & Base Styles
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-primary);
+  color: var(--color-text-primary);
+  background-color: var(--bhrigu-grey-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Override Carbon's default font with Satoshi
+// Carbon uses IBM Plex Sans by default; we keep Carbon component internals
+// but override the body/app-level font
+body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+}
+
+// =============================================================================
+// Carbon Overrides
+// =============================================================================
+
+// Override Carbon header height (Carbon default is 48px, we need 60px)
+.cds--header {
+  height: var(--header-height);
+}
+
+// Ensure Carbon components inherit our font where appropriate
+.cds--btn,
+.cds--text-input,
+.cds--dropdown,
+.cds--side-nav__link-text {
+  font-family: var(--font-family-primary);
+}
+
+// ─── Carbon Tile global overrides ────────────────────────────────────────────
+.cds--tile {
+  border-radius: var(--spacing-24, 24px);
+  border: 1px solid var(--bhrigu-grey-00);
+  background: var(--bhrigu-white);
+}
+
+// ─── Carbon Search global overrides ──────────────────────────────────────────
+.cds--search-input {
+  border-radius: var(--spacing-16, 16px);
+  border: 1px solid var(--bhrigu-grey-00);
+  background: var(--bhrigu-white);
+}
+
+// ─── Carbon Select global overrides ──────────────────────────────────────────
+.cds--select-input {
+  border-radius: var(--spacing-16, 16px);
+  border: 1px solid var(--bhrigu-grey-00);
+  background: rgba(255, 255, 255, 0);
+  background-blend-mode: multiply;
+}
+
+// ─── Carbon Tag global overrides ─────────────────────────────────────────────
+.cds--tag {
+  border-radius: 1000px;
+}
+
+.cds--tag--sm {
+  block-size: 24px;
+  padding-inline: 8px;
+  min-inline-size: 0;
+}
+
+// ─── Typography ──────────────────────────────────────────────────────────────
+h1 {
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+}

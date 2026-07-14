@@ -1,0 +1,317 @@
+// =============================================================================
+// PaletteContent — styles for the Palette panel body
+// =============================================================================
+
+.paletteContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--spacing-16);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+// ---------------------------------------------------------------------------
+// Search bar
+// ---------------------------------------------------------------------------
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-16);
+  height: 48px;
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: 32px;
+  background: var(--bhrigu-white);
+  flex-shrink: 0;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  fill: var(--bhrigu-grey-dark);
+}
+
+.searchInput {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  color: var(--bhrigu-black-ink);
+
+  &::placeholder {
+    color: var(--bhrigu-placeholder);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Domain / Module filter
+// ---------------------------------------------------------------------------
+.domainFilter {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.domainLabel {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-black-ink);
+  white-space: nowrap;
+}
+
+.domainTag {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--spacing-12);
+  background: var(--bhrigu-tertiary);
+  color: var(--bhrigu-white);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------
+// Warning notification
+// ---------------------------------------------------------------------------
+.notification {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-left: var(--spacing-16);
+  background: #fcf4d6;
+  border-left: 3px solid #f1c21b;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.notificationIcon {
+  flex-shrink: 0;
+  fill: #f1c21b;
+}
+
+.notificationText {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--spacing-16);
+  overflow: hidden;
+}
+
+.notificationTitle {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: #161616;
+  letter-spacing: 0.16px;
+  white-space: nowrap;
+}
+
+.notificationMessage {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: #161616;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notificationClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  svg {
+    fill: #161616;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: -2px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Category list
+// ---------------------------------------------------------------------------
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.categoryGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// ---------------------------------------------------------------------------
+// Category row (collapsible header)
+// ---------------------------------------------------------------------------
+.categoryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  height: 48px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--bhrigu-grey-00);
+  border-radius: 12px;
+  background: var(--bhrigu-white);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+
+  &:hover {
+    border-color: var(--bhrigu-tertiary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bhrigu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.categoryRowExpanded {
+  border-color: var(--bhrigu-tertiary);
+}
+
+.categoryInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.categoryName {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--bhrigu-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.categoryCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 var(--spacing-4);
+  background: #ecf3ff;
+  color: var(--bhrigu-tertiary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  border-radius: var(--spacing-4);
+  flex-shrink: 0;
+}
+
+.categoryChevron {
+  flex-shrink: 0;
+  fill: var(--bhrigu-black-ink);
+}
+
+// ---------------------------------------------------------------------------
+// Item list (inside expanded category)
+// ---------------------------------------------------------------------------
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// ---------------------------------------------------------------------------
+// Palette item (draggable)
+// ---------------------------------------------------------------------------
+.paletteItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  height: 48px;
+  padding: var(--spacing-4) var(--spacing-16);
+  border-radius: 12px;
+  background: var(--bhrigu-white);
+  cursor: grab;
+  touch-action: none; /* required for @dnd-kit pointer sensor */
+  transition: background-color 150ms ease;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:hover {
+    background: #ecf3ff;
+
+    .dragHandle {
+      opacity: 1;
+    }
+  }
+}
+
+.paletteItemDragging {
+  /* Original tile is hidden while DragOverlay ghost floats above */
+  opacity: 0.4;
+}
+
+.paletteItemDisabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
+
+.itemInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.itemSwatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.itemIcon {
+  flex-shrink: 0;
+  fill: var(--bhrigu-black-ink);
+}
+
+.itemName {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--bhrigu-black-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dragHandle {
+  flex-shrink: 0;
+  opacity: 0;
+  fill: var(--bhrigu-grey-dark);
+  transition: opacity 150ms ease;
+}
